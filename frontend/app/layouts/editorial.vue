@@ -111,18 +111,13 @@
             </div>
           </div>
 
-          <!-- Centered monumental white crest + wordmark -->
+          <!-- Centered monumental HOP crest + wordmark -->
           <NuxtLink to="/about" class="fc-footer-brand">
-            <svg viewBox="0 0 96 52" fill="none" xmlns="http://www.w3.org/2000/svg" class="fc-footer-crest" aria-hidden="true">
-              <line x1="6" y1="47" x2="90" y2="47" stroke="#FFFFFF" stroke-width="1.2" />
-              <rect x="41" y="7" width="14" height="5" stroke="#FFFFFF" stroke-width="1.15" />
-              <path d="M44 12V16.5L36 22V43H60V22L52 16.5V12" stroke="#FFFFFF" stroke-width="1.15" />
-              <line x1="42" y1="24" x2="42" y2="39" stroke="rgba(255,255,255,0.65)" stroke-width="0.85" />
-              <line x1="48" y1="23" x2="48" y2="39" stroke="rgba(255,255,255,0.65)" stroke-width="0.85" />
-              <line x1="54" y1="24" x2="54" y2="39" stroke="rgba(255,255,255,0.65)" stroke-width="0.85" />
-              <path d="M29 43C22 39 17 32 15 23" stroke="rgba(255,255,255,0.75)" stroke-width="1" />
-              <path d="M67 43C74 39 79 32 81 23" stroke="rgba(255,255,255,0.75)" stroke-width="1" />
-            </svg>
+            <img
+              src="/favicon/apple-touch-icon.png"
+              alt="House of Parfum monogram crest"
+              class="fc-footer-crest"
+            >
             <span class="fc-footer-wordmark">HOUSE OF PARFUM</span>
           </NuxtLink>
 
@@ -477,7 +472,12 @@ onBeforeUnmount(() => {
 
 .fc-footer-crest {
   width: 96px;
-  height: 52px;
+  height: 96px;
+  object-fit: contain;
+  display: block;
+  margin-top: -14px;
+  filter: invert(1) brightness(1.08);
+  mix-blend-mode: screen;
 }
 
 .fc-footer-wordmark {
