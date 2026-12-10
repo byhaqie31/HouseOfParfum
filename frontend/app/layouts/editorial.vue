@@ -126,21 +126,33 @@
             <span class="fc-footer-wordmark">HOUSE OF PARFUM</span>
           </NuxtLink>
 
-          <!-- Right column: HOUSE & LEGAL -->
+          <!-- Right columns: HOUSE & LEGAL -->
           <div class="fc-footer-cols fc-footer-cols--right">
             <div class="fc-footer-col">
               <h3 class="fc-footer-col-title">HOUSE</h3>
               <ul class="fc-footer-links">
                 <li><NuxtLink to="/contact">Contact</NuxtLink></li>
                 <li><NuxtLink to="/auth/login">Sign In</NuxtLink></li>
+                <li><NuxtLink to="/contact">Shah Alam, MY</NuxtLink></li>
+              </ul>
+            </div>
+
+            <div class="fc-footer-col">
+              <h3 class="fc-footer-col-title">LEGAL</h3>
+              <ul class="fc-footer-links">
                 <li><NuxtLink to="/privacy">Privacy Policy</NuxtLink></li>
                 <li><NuxtLink to="/terms">Terms &amp; Conditions</NuxtLink></li>
+                <li><NuxtLink to="/cookies">Cookie Policy</NuxtLink></li>
               </ul>
             </div>
           </div>
         </div>
 
         <div class="fc-footer-bottom">
+          <p class="fc-footer-copy">
+            &copy; {{ new Date().getFullYear() }} HOUSE OF PARFUM &middot; AXEL NOVA VENTURES &mdash; ALL RIGHTS RESERVED
+          </p>
+
           <div class="fc-footer-socials">
             <NuxtLink to="/almanac" aria-label="Perfumery Almanac" class="fc-social-link">
               <Icon name="lucide:book-open" size="19" />
@@ -152,17 +164,6 @@
               <Icon name="lucide:mail" size="19" />
             </NuxtLink>
           </div>
-
-          <p class="fc-footer-copy">
-            &copy; {{ new Date().getFullYear() }} HOUSE OF PARFUM &middot; AXEL NOVA VENTURES &mdash; ALL RIGHTS RESERVED
-          </p>
-
-          <nav class="fc-footer-legal" aria-label="Legal and policy links">
-            <NuxtLink to="/privacy">PRIVACY POLICY</NuxtLink>
-            <NuxtLink to="/terms">TERMS &amp; CONDITIONS</NuxtLink>
-            <NuxtLink to="/cookies">COOKIE POLICY</NuxtLink>
-            <NuxtLink to="/contact">SHAH ALAM, MY</NuxtLink>
-          </nav>
         </div>
       </div>
     </footer>
@@ -493,9 +494,9 @@ onBeforeUnmount(() => {
 .fc-footer-bottom {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 24px 36px;
+  gap: 20px 36px;
   padding-top: 28px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -503,7 +504,7 @@ onBeforeUnmount(() => {
 .fc-footer-socials {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 26px;
 }
 
 .fc-social-link {
@@ -526,29 +527,6 @@ onBeforeUnmount(() => {
   letter-spacing: 0.34em;
   text-transform: uppercase;
   color: var(--fc-flint);
-}
-
-.fc-footer-legal {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 26px;
-  font-family: var(--fc-cond);
-  font-weight: 400;
-  font-size: 11px;
-  line-height: 1.4;
-  letter-spacing: 0.34em;
-  text-transform: uppercase;
-  color: var(--fc-flint);
-}
-
-.fc-footer-legal a {
-  color: inherit;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.fc-footer-legal a:hover {
-  color: var(--fc-white);
 }
 
 @media (max-width: 1240px) {
