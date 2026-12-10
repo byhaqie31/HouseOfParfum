@@ -73,7 +73,7 @@
 
         <!-- Right: Sticky Editorial Rail -->
         <div class="fc-rail">
-          <div class="fc-crest-badge" aria-label="Archive Edition I">
+          <div class="fc-crest-badge" aria-label="House of Parfum Edition I">
             <svg viewBox="0 0 112 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="fc-crest-svg">
               <rect x="0.75" y="0.75" width="110.5" height="34.5" stroke="rgba(255,255,255,0.42)" stroke-width="1" />
               <line x1="36" y1="0.75" x2="36" y2="35.25" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
@@ -84,16 +84,21 @@
               <line x1="14.5" y1="16.5" x2="14.5" y2="26" stroke="rgba(246,226,206,0.7)" stroke-width="0.75" />
               <line x1="18" y1="16.5" x2="18" y2="26" stroke="rgba(246,226,206,0.7)" stroke-width="0.75" />
               <line x1="21.5" y1="16.5" x2="21.5" y2="26" stroke="rgba(246,226,206,0.7)" stroke-width="0.75" />
-              <text x="44" y="16" fill="#E2E2E2" font-family="'Barlow Semi Condensed', sans-serif" font-size="8.5" letter-spacing="2.2">ARCHIVE</text>
+              <text x="44" y="16" fill="#E2E2E2" font-family="'Barlow Semi Condensed', sans-serif" font-size="8.5" letter-spacing="2.2">MAISON</text>
               <text x="44" y="27" fill="#9C9EA1" font-family="'Barlow Semi Condensed', sans-serif" font-size="8" letter-spacing="2.2">EDITION I</text>
             </svg>
           </div>
 
-          <p class="fc-eyebrow fc-eyebrow--ice">PERSONAL FRAGRANCE ARCHIVE</p>
+          <p class="fc-eyebrow fc-eyebrow--ice">OVERVIEW · FRAGRANCE COMPANION</p>
 
-          <h1 class="fc-hero-title">THE VANITY</h1>
+          <h1 class="fc-hero-title">HOUSE OF PARFUM</h1>
 
-          <p class="fc-hero-metric">24,000+ SCENTS</p>
+          <p class="fc-hero-metric">24,000+ FRAGRANCES</p>
+
+          <p class="fc-hero-overview">
+            A quiet home for your personal fragrance archive — catalogue every bottle on your shelf,
+            keep a daily wear diary, and explore the Perfumery Almanac.
+          </p>
 
           <div class="fc-cta-stack">
             <NuxtLink
@@ -125,7 +130,7 @@
                 :aria-expanded="openAcc === 'specs'"
                 @click="toggleAcc('specs')"
               >
-                <span>ARCHIVE &amp; SPECIFICATIONS</span>
+                <span>INSIDE THE ARCHIVE</span>
                 <span class="fc-acc-plus" aria-hidden="true">
                   <span class="fc-acc-bar fc-acc-bar--h" />
                   <span class="fc-acc-bar fc-acc-bar--v" />
@@ -140,7 +145,7 @@
                     </div>
                     <div class="fc-spec-row">
                       <dt>ALMANAC</dt>
-                      <dd>12 CHAPTERS · 88 ENTRIES</dd>
+                      <dd>12 CHAPTERS · CH. 01 OPEN</dd>
                     </div>
                     <div class="fc-spec-row">
                       <dt>SPECTRUM</dt>
@@ -275,14 +280,14 @@
       <div class="fc-container">
         <div class="fc-teaser-grid">
           <div>
-            <p class="fc-eyebrow">OPEN REFERENCE VOLUME</p>
+            <p class="fc-eyebrow">PERFUMERY REFERENCE VOLUME</p>
             <h2 class="fc-section-h2" style="margin-top: 14px;">
-              Read the Perfumery Almanac — no account required.
+              Read Chapter 01 of the Almanac — unlock all 12 inside.
             </h2>
             <p class="fc-body" style="margin-top: 16px; max-width: 54ch;">
-              Explore 88 concise answers across 12 chapters on concentration, maceration, skin chemistry,
-              storage, and perfumery history in our open reference volume — then step inside your
-              Vanity to read the interactive flip-book edition alongside your own shelf.
+              Begin with Chapter 01 (About Perfume) with no account required, then sign in free to
+              unlock Chapters 02 through 12 covering perfumery history, composition, concentration,
+              storage, and the interactive flip-book edition inside your Vanity.
             </p>
             <div class="fc-subhero-actions">
               <NuxtLink to="/almanac" class="fc-primary-cta">
@@ -317,7 +322,7 @@
             <NuxtLink to="/almanac" class="fc-index-card">
               <span class="fc-index-num">04</span>
               <span class="fc-index-title">The Almanac</span>
-              <span class="fc-index-desc">12 chapters and 88 open perfumery Q&amp;A entries covering craft, notes, and care.</span>
+              <span class="fc-index-desc">Chapter 01 open publicly; sign in to unlock all 12 chapters and 88 entries.</span>
             </NuxtLink>
           </div>
         </div>
@@ -355,7 +360,7 @@ const aboutFaqs: SeoFaqItem[] = [
   },
   {
     q: 'Can I browse the Perfumery Almanac and guides without signing in?',
-    a: 'Yes. The Perfumery Almanac, Anatomy of a Scent guide, and all feature walkthroughs for The Shelf, The Journal, and Daily Ritual are open to read publicly with no account required.',
+    a: 'Yes. Chapter 01 of The Perfumery Almanac (About Perfume), the full Anatomy of a Scent guide, and all feature previews for The Shelf, The Journal, and Daily Ritual are open publicly. Sign in free to unlock Chapters 02 through 12 and the interactive turn-page Almanac.',
   },
   {
     q: 'How does House of Parfum organize perfumes?',
@@ -727,9 +732,9 @@ const currentTab = computed(() => featureTabs[activeTab.value] ?? featureTabs[0]
   margin: 0;
   font-family: var(--fc-serif);
   font-weight: 500;
-  font-size: clamp(32px, 2.9vw, 42px);
-  line-height: 1.1;
-  letter-spacing: 0.24em;
+  font-size: clamp(26px, 2.35vw, 34px);
+  line-height: 1.12;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--fc-white);
 }
@@ -738,10 +743,20 @@ const currentTab = computed(() => featureTabs[activeTab.value] ?? featureTabs[0]
   margin: 0;
   font-family: var(--fc-cond);
   font-weight: 400;
-  font-size: 30px;
+  font-size: 26px;
   line-height: 1.06;
   letter-spacing: 0.24em;
-  color: var(--fc-white);
+  color: var(--fc-sandstone);
+}
+
+.fc-hero-overview {
+  margin: 0;
+  font-family: var(--fc-sans);
+  font-weight: 300;
+  font-size: 15.5px;
+  line-height: 1.7;
+  letter-spacing: 0.015em;
+  color: var(--fc-ice);
 }
 
 .fc-cta-stack {

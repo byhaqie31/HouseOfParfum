@@ -4,95 +4,112 @@
     <section class="fc-subhero">
       <div class="fc-container">
         <nav class="fc-breadcrumb" aria-label="Breadcrumb">
-          <NuxtLink to="/about">ARCHIVE</NuxtLink>
+          <NuxtLink to="/about">HOUSE OF PARFUM</NuxtLink>
           <span class="fc-breadcrumb-sep">/</span>
           <span class="fc-breadcrumb-current">THE ALMANAC</span>
         </nav>
 
         <div class="fc-almanac-hero-row">
           <div>
-            <p class="fc-eyebrow">OPEN PERFUMERY REFERENCE · VOLUME ONE</p>
+            <p class="fc-eyebrow">PERFUMERY REFERENCE · VOLUME ONE</p>
             <h1 class="fc-display-h1" style="margin-top: 14px;">THE ALMANAC</h1>
             <p class="fc-lead" style="margin-top: 20px; max-width: 60ch;">
-              A field guide to the perfumed world — {{ totalEntries }} concise answers on what perfume is,
-              how it is composed, why it lives differently on each wearer, and how to care for your collection.
-              Open to everyone; no login required.
+              A twelve-chapter field guide to the perfumed world. Read Chapter 01 in full below —
+              sign in or create a free account to unlock Chapters 02 through 12 and the interactive
+              turn-page edition inside your Vanity.
             </p>
           </div>
 
           <div class="fc-almanac-cta-box">
-            <p class="fc-summary-label">INTERACTIVE BOOK EDITION</p>
+            <p class="fc-summary-label">
+              {{ auth.isLoggedIn ? 'FULL VOLUME UNLOCKED' : 'CHAPTER 01 OPEN · 02–12 MEMBERS' }}
+            </p>
             <p class="fc-body" style="font-size: 14.5px; color: var(--fc-ice);">
-              Create a free shelf to read The Almanac as a tactile turn-page volume inside your Vanity,
-              paired with daily field notes.
+              <template v-if="auth.isLoggedIn">
+                All {{ chapters.length }} chapters ({{ totalEntries }} entries) are unlocked. Open the interactive
+                flip-book inside your Vanity.
+              </template>
+              <template v-else>
+                Sign in to read all {{ chapters.length }} chapters ({{ totalEntries }} entries) covering perfume history,
+                composition, notes, concentration, and storage.
+              </template>
             </p>
             <NuxtLink
-              :to="auth.isLoggedIn ? '/user/almanac' : '/auth/register'"
+              :to="auth.isLoggedIn ? '/user/almanac' : '/auth/login'"
               class="fc-primary-cta fc-primary-cta--full"
               style="margin-top: 18px;"
             >
-              <span>{{ auth.isLoggedIn ? 'OPEN BOOK EDITION' : 'CREATE FREE ACCOUNT' }}</span>
+              <span>{{ auth.isLoggedIn ? 'OPEN BOOK EDITION' : 'SIGN IN TO UNLOCK ALL 12' }}</span>
               <span class="fc-primary-cta-arrow" aria-hidden="true">
                 <Icon name="lucide:arrow-right" size="16" />
               </span>
             </NuxtLink>
+            <NuxtLink
+              v-if="!auth.isLoggedIn"
+              to="/auth/register"
+              class="fc-almanac-sub-cta"
+            >
+              NEW HERE? CREATE A FREE ACCOUNT →
+            </NuxtLink>
           </div>
         </div>
 
-        <!-- Search + Quick Jump Chapter Strip -->
+        <!-- Search + Chapter Index Strip -->
         <div class="fc-almanac-controls">
           <div class="fc-search-wrap">
             <Icon name="lucide:search" size="16" class="fc-search-icon" />
             <input
               v-model="query"
               type="search"
-              placeholder="Search questions, notes, concentration, storage, history..."
+              :placeholder="auth.isLoggedIn ? 'Search all 12 chapters...' : 'Search Chapter 01 or chapter titles...'"
               aria-label="Search the Perfumery Almanac"
               class="fc-search-input"
             >
             <span class="fc-search-count">
-              {{ visibleEntryCount }} / {{ totalEntries }}
+              {{ visibleEntryCount }} {{ auth.isLoggedIn ? `/ ${totalEntries}` : 'OPEN' }}
             </span>
           </div>
 
           <nav class="fc-chapter-nav" aria-label="Almanac chapters">
             <a
-              v-for="ch in chapters"
+              v-for="(ch, idx) in chapters"
               :key="ch.id"
-              :href="`#chapter-${ch.id}`"
+              :href="isChapterUnlocked(idx) ? `#chapter-${ch.id}` : '#unlock-chapters'"
               class="fc-chapter-pill"
+              :class="{ 'is-locked': !isChapterUnlocked(idx) }"
             >
               <span class="fc-chapter-pill-num">{{ ch.number }}</span>
               <span>{{ ch.title }}</span>
+              <Icon v-if="!isChapterUnlocked(idx)" name="lucide:lock" size="11" class="fc-pill-lock" />
             </a>
           </nav>
         </div>
       </div>
     </section>
 
-    <!-- Full SSR Semantic Reference Chapters (AEO / GEO Gold) -->
-    <section class="fc-band" aria-label="Perfumery Almanac chapters">
+    <!-- Open Chapters (Chapter 01 for guests; all 12 for signed-in members) -->
+    <section class="fc-band" aria-label="Open Almanac chapters">
       <div class="fc-container">
-        <div v-if="!filteredChapters.length" class="fc-empty">
+        <div v-if="!filteredOpenChapters.length && !matchingLockedChapters.length" class="fc-empty">
           <p class="fc-eyebrow">NO MATCHING ENTRIES</p>
           <p class="fc-body" style="margin-top: 10px;">
-            No entries matched "{{ query }}". Try searching for concentration, maceration, oud, or storage.
+            No entries matched "{{ query }}". Try searching for perfume, concentration, storage, or longevity.
           </p>
           <button type="button" class="fc-primary-cta" style="margin-top: 20px;" @click="query = ''">
             CLEAR SEARCH
           </button>
         </div>
 
-        <div v-else class="fc-chapters-stack">
+        <div v-if="filteredOpenChapters.length" class="fc-chapters-stack">
           <section
-            v-for="ch in filteredChapters"
+            v-for="ch in filteredOpenChapters"
             :id="`chapter-${ch.id}`"
             :key="ch.id"
             class="fc-chapter-section"
           >
             <header class="fc-chapter-head">
               <div class="fc-chapter-meta">
-                <span class="fc-eyebrow">CHAPTER {{ ch.number }}</span>
+                <span class="fc-eyebrow">CHAPTER {{ ch.number }} · OPEN PREVIEW</span>
                 <span class="fc-chapter-count">{{ ch.entries.length }} ENTRIES</span>
               </div>
               <h2 class="fc-chapter-title">{{ ch.title }}</h2>
@@ -115,10 +132,72 @@
       </div>
     </section>
 
+    <!-- Gated Chapters 02–12 (shown to signed-out visitors) -->
+    <section
+      v-if="!auth.isLoggedIn && lockedChapters.length"
+      id="unlock-chapters"
+      class="fc-band fc-band--void fc-gate-section"
+      aria-label="Unlock Chapters 02 through 12"
+    >
+      <div class="fc-container">
+        <!-- Prominent Architectural Unlock Banner -->
+        <div class="fc-unlock-panel">
+          <div class="fc-unlock-copy">
+            <div class="fc-unlock-kicker">
+              <Icon name="lucide:lock" size="14" />
+              <span>CHAPTERS 02 – {{ String(chapters.length).padStart(2, '0') }} · {{ lockedEntryCount }} MORE ENTRIES</span>
+            </div>
+            <h2 class="fc-section-h2" style="margin-top: 14px;">
+              Sign in to unlock Chapter 02 and the full twelve-chapter volume.
+            </h2>
+            <p class="fc-body" style="margin-top: 14px; max-width: 60ch;">
+              Continue into Perfume History, How Perfume Is Made, Notes &amp; Scent Families,
+              Concentration, Performance, Care &amp; Safety, and the interactive flip-book inside your
+              free House of Parfum account.
+            </p>
+          </div>
+
+          <div class="fc-unlock-actions">
+            <NuxtLink to="/auth/login" class="fc-primary-cta">
+              <span>SIGN IN TO UNLOCK</span>
+              <span class="fc-primary-cta-arrow" aria-hidden="true">
+                <Icon name="lucide:arrow-right" size="16" />
+              </span>
+            </NuxtLink>
+            <NuxtLink to="/auth/register" class="fc-ghost-link">
+              <span>CREATE FREE ACCOUNT</span>
+              <Icon name="lucide:arrow-right" size="14" />
+            </NuxtLink>
+          </div>
+        </div>
+
+        <!-- Preview Index of Locked Chapters 02–12 -->
+        <div class="fc-locked-grid">
+          <NuxtLink
+            v-for="ch in matchingLockedChapters"
+            :key="ch.id"
+            to="/auth/login"
+            class="fc-locked-card"
+          >
+            <div class="fc-locked-top">
+              <span class="fc-locked-num">CHAPTER {{ ch.number }}</span>
+              <span class="fc-locked-badge">
+                <Icon name="lucide:lock" size="11" />
+                <span>{{ ch.entries.length }} ENTRIES</span>
+              </span>
+            </div>
+            <h3 class="fc-locked-title">{{ ch.title }}</h3>
+            <p class="fc-locked-intro">{{ ch.intro }}</p>
+            <span class="fc-locked-cta">SIGN IN TO READ →</span>
+          </NuxtLink>
+        </div>
+      </div>
+    </section>
+
     <EditorialJoinBand
-      title="Keep the Almanac beside your shelf"
-      subtitle="Unlock the turn-page edition, build your wardrobe, and log daily wears."
-      cta-label="JOIN"
+      title="Unlock the complete Almanac"
+      subtitle="Read all 12 chapters and keep your personal shelf beside them."
+      cta-label="CREATE"
     />
   </div>
 </template>
@@ -132,8 +211,6 @@ definePageMeta({ layout: 'editorial' })
 const auth = useAuthStore()
 const api = useApi()
 
-// SSR-fetched from live /almanac endpoint with full static fallback so every
-// single Q&A entry renders in HTML for search engines & AI answer engines.
 const { data: chapters } = await useAsyncData<FaqChapter[]>(
   'public-almanac',
   async () => {
@@ -163,29 +240,46 @@ const totalEntries = computed(() =>
   chapters.value.reduce((sum, ch) => sum + ch.entries.length, 0),
 )
 
-const allFaqItems = computed(() =>
-  chapters.value.flatMap((ch) => ch.entries.map((e) => ({ q: e.q, a: e.a }))),
+function isChapterUnlocked(idx: number) {
+  return idx === 0 || auth.isLoggedIn
+}
+
+const openChapters = computed(() =>
+  auth.isLoggedIn ? chapters.value : chapters.value.slice(0, 1),
+)
+
+const lockedChapters = computed(() =>
+  auth.isLoggedIn ? [] : chapters.value.slice(1),
+)
+
+const lockedEntryCount = computed(() =>
+  lockedChapters.value.reduce((sum, ch) => sum + ch.entries.length, 0),
+)
+
+// Emit FAQPage schema strictly for the publicly visible Chapter 01 entries
+const publicFaqItems = computed(() =>
+  (chapters.value[0]?.entries ?? []).map((e) => ({ q: e.q, a: e.a })),
 )
 
 useEditorialSeo({
-  title: 'The Perfumery Almanac — 12 Chapters of Fragrance Reference',
+  title: 'The Perfumery Almanac — Chapter 01 & 12-Chapter Reference Volume',
   description:
-    'Read the complete House of Parfum Almanac — 12 chapters and 88 clear answers on perfume concentration, notes, maceration, skin chemistry, storage, history, and choosing fragrances.',
+    'Read Chapter 01 of The House of Parfum Almanac — what perfume is, concentration, longevity, skin chemistry, and storage — and sign in free to unlock Chapters 02 through 12.',
   path: '/almanac',
   type: 'article',
   breadcrumbs: [
     { name: 'House of Parfum', path: '/about' },
     { name: 'The Almanac', path: '/almanac' },
   ],
-  faqs: allFaqItems.value.slice(0, 60),
+  faqs: publicFaqItems.value,
 })
 
 const query = ref('')
 
-const filteredChapters = computed(() => {
+const filteredOpenChapters = computed(() => {
   const q = query.value.trim().toLowerCase()
-  if (!q) return chapters.value
-  return chapters.value
+  if (!q) return openChapters.value
+  return openChapters.value
     .map((ch) => ({
       ...ch,
       entries: ch.entries.filter(
@@ -198,15 +292,26 @@ const filteredChapters = computed(() => {
     .filter((ch) => ch.entries.length > 0)
 })
 
+const matchingLockedChapters = computed(() => {
+  const q = query.value.trim().toLowerCase()
+  if (!q) return lockedChapters.value
+  return lockedChapters.value.filter(
+    (ch) =>
+      ch.title.toLowerCase().includes(q)
+      || ch.intro.toLowerCase().includes(q)
+      || ch.entries.some((e) => e.q.toLowerCase().includes(q)),
+  )
+})
+
 const visibleEntryCount = computed(() =>
-  filteredChapters.value.reduce((sum, ch) => sum + ch.entries.length, 0),
+  filteredOpenChapters.value.reduce((sum, ch) => sum + ch.entries.length, 0),
 )
 </script>
 
 <style scoped>
 .fc-almanac-hero-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.78fr);
   gap: 48px;
   align-items: end;
 }
@@ -215,6 +320,23 @@ const visibleEntryCount = computed(() =>
   padding: 26px 24px;
   border: 1px solid var(--fc-edge);
   background: var(--fc-void);
+}
+
+.fc-almanac-sub-cta {
+  display: block;
+  margin-top: 14px;
+  text-align: center;
+  font-family: var(--fc-cond);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: var(--fc-flint);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.fc-almanac-sub-cta:hover {
+  color: var(--fc-sandstone);
 }
 
 .fc-almanac-controls {
@@ -242,7 +364,7 @@ const visibleEntryCount = computed(() =>
 .fc-search-input {
   width: 100%;
   height: 54px;
-  padding: 0 96px 0 48px;
+  padding: 0 112px 0 48px;
   background: transparent;
   border: none;
   color: var(--fc-white);
@@ -292,8 +414,21 @@ const visibleEntryCount = computed(() =>
   border-color: var(--fc-sandstone);
 }
 
+.fc-chapter-pill.is-locked {
+  color: var(--fc-flint);
+  border-color: rgba(237, 237, 237, 0.12);
+}
+
 .fc-chapter-pill-num {
   color: var(--fc-sandstone);
+}
+
+.fc-chapter-pill.is-locked .fc-chapter-pill-num {
+  color: var(--fc-flint);
+}
+
+.fc-pill-lock {
+  opacity: 0.65;
 }
 
 .fc-chapters-stack {
@@ -389,6 +524,116 @@ const visibleEntryCount = computed(() =>
   color: var(--fc-ice);
 }
 
+/* ─────────── Locked Chapters 02–12 Gate ─────────── */
+.fc-gate-section {
+  scroll-margin-top: 96px;
+}
+
+.fc-unlock-panel {
+  padding: 40px 36px;
+  border: 1px solid rgba(246, 226, 206, 0.35);
+  background: linear-gradient(135deg, rgba(32, 32, 32, 0.72), rgba(17, 17, 18, 0.92));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.fc-unlock-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--fc-cond);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  color: var(--fc-sandstone);
+}
+
+.fc-unlock-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.fc-locked-grid {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--fc-edge);
+  border-left: 1px solid var(--fc-edge);
+}
+
+.fc-locked-card {
+  padding: 28px 24px;
+  border-right: 1px solid var(--fc-edge);
+  border-bottom: 1px solid var(--fc-edge);
+  background: var(--fc-obsidian);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-decoration: none;
+  transition: background-color 0.25s ease;
+}
+
+.fc-locked-card:hover {
+  background: var(--fc-smoke);
+}
+
+.fc-locked-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--fc-cond);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+}
+
+.fc-locked-num {
+  color: var(--fc-sandstone);
+}
+
+.fc-locked-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fc-flint);
+}
+
+.fc-locked-title {
+  margin: 6px 0 0;
+  font-family: var(--fc-serif);
+  font-weight: 500;
+  font-size: 21px;
+  color: var(--fc-white);
+}
+
+.fc-locked-intro {
+  margin: 0;
+  font-family: var(--fc-sans);
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--fc-flint);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.fc-locked-cta {
+  margin-top: auto;
+  padding-top: 14px;
+  font-family: var(--fc-cond);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: rgba(246, 226, 206, 0.85);
+}
+
 .fc-empty {
   padding: 56px 28px;
   border: 1px solid var(--fc-edge);
@@ -399,6 +644,20 @@ const visibleEntryCount = computed(() =>
   .fc-almanac-hero-row,
   .fc-entries-grid {
     grid-template-columns: 1fr;
+  }
+
+  .fc-locked-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .fc-locked-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fc-unlock-panel {
+    padding: 28px 22px;
   }
 }
 </style>

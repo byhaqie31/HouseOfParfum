@@ -3,7 +3,7 @@
     <section class="fc-subhero">
       <div class="fc-container">
         <nav class="fc-breadcrumb" aria-label="Breadcrumb">
-          <NuxtLink to="/about">ARCHIVE</NuxtLink>
+          <NuxtLink to="/about">HOUSE OF PARFUM</NuxtLink>
           <span class="fc-breadcrumb-sep">/</span>
           <span class="fc-breadcrumb-current">CONTACT</span>
         </nav>

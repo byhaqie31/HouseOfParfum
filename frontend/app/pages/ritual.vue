@@ -4,16 +4,14 @@
     <section class="fc-subhero">
       <div class="fc-container">
         <nav class="fc-breadcrumb" aria-label="Breadcrumb">
-          <NuxtLink to="/about">ARCHIVE</NuxtLink>
-          <span class="fc-breadcrumb-sep">/</span>
-          <span>RITUAL 03</span>
+          <NuxtLink to="/about">HOUSE OF PARFUM</NuxtLink>
           <span class="fc-breadcrumb-sep">/</span>
           <span class="fc-breadcrumb-current">DAILY RITUAL</span>
         </nav>
 
         <div class="fc-subhero-grid">
           <div>
-            <p class="fc-eyebrow">RITUAL 03 · DAILY SCENT RECOMMENDATION</p>
+            <p class="fc-eyebrow">DAILY SCENT RECOMMENDATION</p>
             <h1 class="fc-display-h1" style="margin-top: 14px;">DAILY RITUAL</h1>
             <p class="fc-lead" style="margin-top: 22px; max-width: 54ch;">
               No more staring at a crowded shelf before leaving the house. Each morning, Today

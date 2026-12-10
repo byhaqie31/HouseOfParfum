@@ -6,14 +6,14 @@
     <!-- ─────────── Global Sticky Header (80px, blurred obsidian) ─────────── -->
     <header class="fc-header" :class="{ 'is-scrolled': scrolled }">
       <div class="fc-header-inner">
-        <!-- Left navigation -->
+        <!-- Left navigation: direct top-level pages -->
         <nav class="fc-nav" aria-label="Primary navigation">
           <NuxtLink
             v-for="link in navLinks"
             :key="link.to"
             :to="link.to"
             class="fc-nav-link"
-            :class="{ 'is-active': isNavActive(link) }"
+            :class="{ 'is-active': route.path === link.to }"
           >
             {{ link.label }}
           </NuxtLink>
@@ -55,12 +55,13 @@
 
       <!-- Mobile drawer -->
       <div v-if="mobileMenuOpen" class="fc-mobile-drawer">
-        <NuxtLink to="/about" class="fc-mobile-link" @click="mobileMenuOpen = false">ARCHIVE</NuxtLink>
+        <NuxtLink to="/about" class="fc-mobile-link" @click="mobileMenuOpen = false">ABOUT</NuxtLink>
         <NuxtLink to="/wardrobe" class="fc-mobile-link" @click="mobileMenuOpen = false">THE SHELF</NuxtLink>
         <NuxtLink to="/journal" class="fc-mobile-link" @click="mobileMenuOpen = false">THE JOURNAL</NuxtLink>
         <NuxtLink to="/ritual" class="fc-mobile-link" @click="mobileMenuOpen = false">DAILY RITUAL</NuxtLink>
-        <NuxtLink to="/anatomy" class="fc-mobile-link" @click="mobileMenuOpen = false">ANATOMY OF A SCENT</NuxtLink>
+        <NuxtLink to="/anatomy" class="fc-mobile-link" @click="mobileMenuOpen = false">ANATOMY</NuxtLink>
         <NuxtLink to="/almanac" class="fc-mobile-link" @click="mobileMenuOpen = false">THE ALMANAC</NuxtLink>
+        <NuxtLink to="/contact" class="fc-mobile-link" @click="mobileMenuOpen = false">CONTACT</NuxtLink>
         <NuxtLink
           :to="auth.isLoggedIn ? '/user/today' : '/auth/register'"
           class="fc-mobile-link is-accent"
@@ -84,28 +85,28 @@
 
       <div class="fc-footer-inner">
         <div class="fc-footer-top">
+          <!-- Left columns: FEATURES & REFERENCE -->
           <div class="fc-footer-cols">
             <div class="fc-footer-col">
-              <h3 class="fc-footer-col-title">ARCHIVE</h3>
+              <h3 class="fc-footer-col-title">FEATURES</h3>
               <ul class="fc-footer-links">
                 <li><NuxtLink to="/wardrobe">The Shelf</NuxtLink></li>
                 <li><NuxtLink to="/journal">The Journal</NuxtLink></li>
                 <li><NuxtLink to="/ritual">Daily Ritual</NuxtLink></li>
-                <li><NuxtLink to="/almanac">The Almanac</NuxtLink></li>
-              </ul>
-            </div>
-
-            <div class="fc-footer-col">
-              <h3 class="fc-footer-col-title">MAISON</h3>
-              <ul class="fc-footer-links">
-                <li><NuxtLink to="/about">Overview</NuxtLink></li>
-                <li><NuxtLink to="/anatomy">Anatomy of a Scent</NuxtLink></li>
-                <li><NuxtLink to="/contact">Contact</NuxtLink></li>
                 <li>
                   <NuxtLink :to="auth.isLoggedIn ? '/user/today' : '/auth/register'">
                     {{ auth.isLoggedIn ? 'Open Vanity' : 'Create Account' }}
                   </NuxtLink>
                 </li>
+              </ul>
+            </div>
+
+            <div class="fc-footer-col">
+              <h3 class="fc-footer-col-title">REFERENCE</h3>
+              <ul class="fc-footer-links">
+                <li><NuxtLink to="/almanac">The Almanac</NuxtLink></li>
+                <li><NuxtLink to="/anatomy">Anatomy of a Scent</NuxtLink></li>
+                <li><NuxtLink to="/about">About House of Parfum</NuxtLink></li>
               </ul>
             </div>
           </div>
@@ -125,7 +126,18 @@
             <span class="fc-footer-wordmark">HOUSE OF PARFUM</span>
           </NuxtLink>
 
-          <div class="fc-footer-spacer" aria-hidden="true" />
+          <!-- Right column: HOUSE & LEGAL -->
+          <div class="fc-footer-cols fc-footer-cols--right">
+            <div class="fc-footer-col">
+              <h3 class="fc-footer-col-title">HOUSE</h3>
+              <ul class="fc-footer-links">
+                <li><NuxtLink to="/contact">Contact</NuxtLink></li>
+                <li><NuxtLink to="/auth/login">Sign In</NuxtLink></li>
+                <li><NuxtLink to="/privacy">Privacy Policy</NuxtLink></li>
+                <li><NuxtLink to="/terms">Terms &amp; Conditions</NuxtLink></li>
+              </ul>
+            </div>
+          </div>
         </div>
 
         <div class="fc-footer-bottom">
@@ -163,22 +175,13 @@ import '~/assets/css/editorial.css'
 const auth = useAuthStore()
 const route = useRoute()
 
-interface NavItem {
-  label: string
-  to: string
-  match?: string[]
-}
-
-const navLinks: NavItem[] = [
-  { label: 'ARCHIVE', to: '/about', match: ['/about'] },
-  { label: 'RITUALS', to: '/wardrobe', match: ['/wardrobe', '/journal', '/ritual'] },
-  { label: 'ANATOMY', to: '/anatomy', match: ['/anatomy'] },
-  { label: 'ALMANAC', to: '/almanac', match: ['/almanac'] },
+const navLinks = [
+  { label: 'ABOUT', to: '/about' },
+  { label: 'SHELF', to: '/wardrobe' },
+  { label: 'JOURNAL', to: '/journal' },
+  { label: 'ANATOMY', to: '/anatomy' },
+  { label: 'ALMANAC', to: '/almanac' },
 ]
-
-function isNavActive(item: NavItem) {
-  return item.match?.includes(route.path) || route.path === item.to
-}
 
 const scrolled = ref(false)
 const mobileMenuOpen = ref(false)
@@ -225,7 +228,7 @@ onBeforeUnmount(() => {
   max-width: 1440px;
   height: 80px;
   margin: 0 auto;
-  padding: 0 48px;
+  padding: 0 44px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -235,17 +238,17 @@ onBeforeUnmount(() => {
 .fc-nav {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 24px;
 }
 
 .fc-nav-link {
   font-family: var(--fc-cond);
   font-weight: 500;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.06;
-  letter-spacing: 0.34em;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.74);
+  color: rgba(255, 255, 255, 0.72);
   text-decoration: none;
   padding: 6px 0;
   position: relative;
@@ -261,7 +264,7 @@ onBeforeUnmount(() => {
   content: '';
   position: absolute;
   left: 0;
-  right: 0.34em;
+  right: 0.28em;
   bottom: 0;
   height: 2px;
   background: var(--fc-white);
@@ -273,10 +276,10 @@ onBeforeUnmount(() => {
   transform: translateX(-50%);
   font-family: var(--fc-serif);
   font-weight: 400;
-  font-size: 21px;
+  font-size: 20px;
   line-height: 1;
-  letter-spacing: 0.26em;
-  padding-left: 0.26em;
+  letter-spacing: 0.24em;
+  padding-left: 0.24em;
   text-transform: uppercase;
   color: var(--fc-white);
   text-decoration: none;
@@ -286,7 +289,7 @@ onBeforeUnmount(() => {
 .fc-header-right {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 22px;
 }
 
 .fc-header-cta {
@@ -297,10 +300,10 @@ onBeforeUnmount(() => {
   border: 1px solid var(--fc-white);
   font-family: var(--fc-cond);
   font-weight: 600;
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1;
-  letter-spacing: 0.28em;
-  padding-left: calc(18px + 0.14em);
+  letter-spacing: 0.26em;
+  padding-left: calc(18px + 0.13em);
   text-transform: uppercase;
   color: var(--fc-white);
   text-decoration: none;
@@ -422,7 +425,11 @@ onBeforeUnmount(() => {
 
 .fc-footer-cols {
   display: flex;
-  gap: 72px;
+  gap: 64px;
+}
+
+.fc-footer-cols--right {
+  justify-content: flex-end;
 }
 
 .fc-footer-col-title {
@@ -544,7 +551,7 @@ onBeforeUnmount(() => {
   color: var(--fc-white);
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1240px) {
   .fc-header-inner {
     padding: 0 24px;
   }
@@ -571,8 +578,8 @@ onBeforeUnmount(() => {
     align-items: flex-start;
   }
 
-  .fc-footer-spacer {
-    display: none;
+  .fc-footer-cols--right {
+    justify-content: flex-start;
   }
 }
 

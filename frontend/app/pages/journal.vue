@@ -4,16 +4,14 @@
     <section class="fc-subhero">
       <div class="fc-container">
         <nav class="fc-breadcrumb" aria-label="Breadcrumb">
-          <NuxtLink to="/about">ARCHIVE</NuxtLink>
-          <span class="fc-breadcrumb-sep">/</span>
-          <span>RITUAL 02</span>
+          <NuxtLink to="/about">HOUSE OF PARFUM</NuxtLink>
           <span class="fc-breadcrumb-sep">/</span>
           <span class="fc-breadcrumb-current">THE JOURNAL</span>
         </nav>
 
         <div class="fc-subhero-grid">
           <div>
-            <p class="fc-eyebrow">RITUAL 02 · SCENT WEAR DIARY</p>
+            <p class="fc-eyebrow">SCENT WEAR DIARY</p>
             <h1 class="fc-display-h1" style="margin-top: 14px;">THE JOURNAL</h1>
             <p class="fc-lead" style="margin-top: 22px; max-width: 54ch;">
               A quiet diary written in scent. Log what you wore today, how many sprays you applied,
