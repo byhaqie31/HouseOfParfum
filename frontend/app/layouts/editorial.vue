@@ -114,7 +114,7 @@
           <!-- Centered monumental HOP crest + wordmark -->
           <NuxtLink to="/about" class="fc-footer-brand">
             <img
-              src="/favicon/apple-touch-icon.png"
+              src="/images/hop-crest-white.png"
               alt="House of Parfum monogram crest"
               class="fc-footer-crest"
             >
@@ -471,13 +471,10 @@ onBeforeUnmount(() => {
 }
 
 .fc-footer-crest {
-  width: 96px;
-  height: 96px;
+  width: 84px;
+  height: 84px;
   object-fit: contain;
   display: block;
-  margin-top: -14px;
-  filter: invert(1) brightness(1.08);
-  mix-blend-mode: screen;
 }
 
 .fc-footer-wordmark {
