@@ -1,2 +1,16 @@
-User-Agent: *
-Disallow:
+User-agent: *
+Allow: /about
+Allow: /wardrobe
+Allow: /journal
+Allow: /ritual
+Allow: /anatomy
+Allow: /almanac
+Allow: /privacy
+Allow: /terms
+Allow: /cookies
+Allow: /contact
+Allow: /llms.txt
+Disallow: /admin
+Disallow: /user/
+
+Sitemap: /sitemap.xml
