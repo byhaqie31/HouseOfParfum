@@ -11,9 +11,6 @@ const props = withDefaults(defineProps<{
   as: 'button',
 })
 
-// Active chip tints with the fragrance's soft bg + accent text/border. With no
-// world, the active state is a solid ink pill. No transition on the colour swap
-// (it caused visible lag in handoff testing) — only transform/opacity may animate.
 const style = computed(() => {
   if (!props.active) {
     return {
@@ -22,17 +19,10 @@ const style = computed(() => {
       border: '1px solid var(--color-rule)',
     }
   }
-  if (props.world) {
-    return {
-      background: props.world.soft,
-      color: props.world.accent,
-      border: `1px solid ${props.world.accent}`,
-    }
-  }
   return {
-    background: 'var(--color-ink)',
-    color: 'var(--color-canvas)',
-    border: '1px solid var(--color-ink)',
+    background: 'var(--color-surface-2)',
+    color: 'var(--color-accent)',
+    border: '1px solid var(--color-accent)',
   }
 })
 </script>
@@ -40,9 +30,15 @@ const style = computed(() => {
 <template>
   <component
     :is="as"
-    class="fb inline-flex items-center whitespace-nowrap rounded-full"
+    class="fm inline-flex items-center whitespace-nowrap uppercase"
     :type="as === 'button' ? 'button' : undefined"
-    :style="{ padding: '7px 13px', fontSize: '12px', letterSpacing: '0.01em', ...style, cursor: as === 'button' ? 'pointer' : 'default' }"
+    :style="{
+      padding: '8px 14px',
+      fontSize: '10px',
+      letterSpacing: '0.2em',
+      ...style,
+      cursor: as === 'button' ? 'pointer' : 'default',
+    }"
   >
     <slot />
   </component>

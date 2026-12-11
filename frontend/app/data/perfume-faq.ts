@@ -13,6 +13,7 @@ export type FaqChapter = {
   title: string
   intro: string     // italic Bodoni opener
   entries: FaqEntry[]
+  entryCount?: number
 }
 
 export const PERFUME_FAQ: FaqChapter[] = [

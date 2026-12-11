@@ -1,95 +1,106 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────────────────
-   HOUSE OF PARFUM — scent-driven design system
-   A clean neutral frame; all colour comes from each fragrance's scentWorld()
-   (see app/composables/useScentWorld.ts). Two canvas modes: a warm light
-   daytime canvas and a near-black violet "after dark" canvas that lets the
-   scent gradients glow. The neutral tokens flip on [data-mode="dark"].
+   HOUSE OF PARFUM — Obsidian Architectural Design System
+   Unified across public editorial (/about) and authenticated Vanity & Admin
+   portals. Obsidian (#111112) default + Sandstone (#F6E2CE) accent, with an
+   optional Gallery Light contrast mode (#EAE8E4) matching the #E2E2E2 band.
+   Typography: Shippori Mincho B1 · Barlow · Cormorant Garamond.
+   Geometry: Sharp 0px architectural edges + crisp 1px hairlines.
    ────────────────────────────────────────────────────────────────────── */
 
 @theme {
-  /* ===== Canvas — the neutral frame (daytime defaults) ===== */
-  --color-canvas: oklch(0.975 0.006 95);     /* app background, warm off-white */
-  --color-surface: oklch(0.992 0.004 95);    /* cards */
-  --color-surface-2: oklch(0.955 0.008 90);  /* recessed / selected */
-  --color-ink: oklch(0.205 0.012 65);        /* primary text */
-  --color-ink-soft: oklch(0.44 0.011 65);    /* secondary text */
-  --color-ink-mute: oklch(0.605 0.009 65);   /* tertiary text, kickers */
-  --color-rule: oklch(0.905 0.008 90);       /* borders / hairlines */
+  /* ===== Obsidian default tokens ===== */
+  --color-canvas: #111112;
+  --color-surface: #161618;
+  --color-surface-2: #202020;
+  --color-ink: #ffffff;
+  --color-ink-soft: #c8c8cc;
+  --color-ink-mute: #8a8a8a;
+  --color-rule: rgba(237, 237, 237, 0.16);
 
-  /* ===== Brand accent — one warm accent for app chrome (sidebar CTA, toggles,
-     active nav). Per-bottle colour comes from scentWorld(); this is the
-     neutral-frame accent. Flips for after dark below. ===== */
-  --color-accent: oklch(0.58 0.10 70);
-  --color-accent-deep: oklch(0.46 0.11 68);
-  --color-accent-soft: oklch(0.93 0.04 75);
+  /* ===== Warm Sandstone editorial accent ===== */
+  --color-accent: #f6e2ce;
+  --color-accent-deep: #dfc3a5;
+  --color-accent-soft: rgba(246, 226, 206, 0.10);
 
-  /* ===== Typography — two families only ===== */
-  --font-display: 'Fredoka', 'Nunito', system-ui, sans-serif;  /* names, greetings, headers, big numbers */
-  --font-body: 'Nunito', system-ui, sans-serif;                /* body + UI */
-  --font-data: 'Nunito', ui-monospace, monospace;              /* dates, counts, kickers — tabular */
+  /* ===== Typography — unified editorial 3-font stack ===== */
+  --font-display: 'Shippori Mincho B1', 'Times New Roman', serif;
+  --font-body: 'Barlow', system-ui, -apple-system, sans-serif;
+  --font-data: 'Shippori Mincho B1', 'Times New Roman', serif;
+  --font-italic: 'Cormorant Garamond', 'Shippori Mincho B1', serif;
 
-  /* ===== Radius — soft corners (14–30px) ===== */
-  --radius-chip: 999px;
-  --radius-field: 14px;
-  --radius-card: 18px;
-  --radius-panel: 22px;
-  --radius-hero: 26px;
-  --radius-modal: 28px;
+  /* ===== Radius — sharp architectural 0px geometry ===== */
+  --radius-chip: 0px;
+  --radius-field: 0px;
+  --radius-card: 0px;
+  --radius-panel: 0px;
+  --radius-hero: 0px;
+  --radius-modal: 0px;
 
-  /* ===== Legacy aliases — old "Modern Maison" tokens mapped onto the new
-     flipping tokens so not-yet-redesigned pages (admin, auth, marketing)
-     adopt the canvas system + after dark automatically. ===== */
+  /* ===== Legacy aliases mapped cleanly onto the architectural tokens ===== */
   --color-paper: var(--color-canvas);
   --color-paper-deep: var(--color-surface);
   --color-paper-warm: var(--color-surface-2);
-  --color-rule-strong: var(--color-ink-mute);
+  --color-rule-strong: rgba(237, 237, 237, 0.38);
   --font-mono: var(--font-data);
 }
 
-/* After dark — redefine the neutral custom props; scent gradients glow against it.
-   Utilities like bg-canvas / text-ink reference these vars, so the cascade swaps them. */
+/* Explicit dark selector mirrors Obsidian defaults */
 [data-mode="dark"] {
-  --color-canvas: oklch(0.165 0.012 285);
-  --color-surface: oklch(0.212 0.014 285);
-  --color-surface-2: oklch(0.255 0.016 285);
-  --color-ink: oklch(0.965 0.006 90);
-  --color-ink-soft: oklch(0.76 0.012 90);
-  --color-ink-mute: oklch(0.62 0.014 285);
-  --color-rule: oklch(0.30 0.014 285);
+  --color-canvas: #111112;
+  --color-surface: #161618;
+  --color-surface-2: #202020;
+  --color-ink: #ffffff;
+  --color-ink-soft: #c8c8cc;
+  --color-ink-mute: #8a8a8a;
+  --color-rule: rgba(237, 237, 237, 0.16);
+  --color-rule-strong: rgba(237, 237, 237, 0.42);
+  --color-accent: #f6e2ce;
+  --color-accent-deep: #dfc3a5;
+  --color-accent-soft: rgba(246, 226, 206, 0.10);
+}
 
-  /* Brand accent flips lighter so it reads against the near-black canvas. */
-  --color-accent: oklch(0.80 0.10 70);
-  --color-accent-deep: oklch(0.86 0.09 72);
-  --color-accent-soft: oklch(0.30 0.05 75);
+/* Optional Gallery Light mode (echoes Forum's stark #E2E2E2 contrast band) */
+[data-mode="light"] {
+  --color-canvas: #eae8e4;
+  --color-surface: #f5f3ef;
+  --color-surface-2: #dfddd8;
+  --color-ink: #111112;
+  --color-ink-soft: #4c4d53;
+  --color-ink-mute: #76777d;
+  --color-rule: rgba(17, 17, 18, 0.16);
+  --color-rule-strong: rgba(17, 17, 18, 0.42);
+  --color-accent: #111112;
+  --color-accent-deep: #2a2a2e;
+  --color-accent-soft: rgba(17, 17, 18, 0.06);
 }
 
 @layer base {
   html {
     background-color: var(--color-canvas);
     color: var(--color-ink);
-    /* Animated canvas-mode swap */
-    transition: background-color 0.55s ease, color 0.55s ease;
+    transition: background-color 0.45s ease, color 0.45s ease;
   }
 
   body {
     font-family: var(--font-body);
+    font-weight: 300;
     font-size: 15px;
-    line-height: 1.55;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     background-color: var(--color-canvas);
     color: var(--color-ink);
-    transition: background-color 0.55s ease, color 0.55s ease;
+    transition: background-color 0.45s ease, color 0.45s ease;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     font-weight: 500;
     color: var(--color-ink);
-    line-height: 1.12;
+    line-height: 1.15;
   }
 
   em, i { font-style: italic; }
@@ -101,29 +112,84 @@
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--color-ink) 18%, transparent);
+    background: color-mix(in oklab, var(--color-accent) 26%, transparent);
+    color: var(--color-ink);
   }
 }
 
 @layer components {
-  /* Display / body / data font helpers, mirroring the handoff's .fd / .fb / .fm */
-  .fd { font-family: var(--font-display); }
-  .fb { font-family: var(--font-body); }
+  /* Display / body / data / italic helpers */
+  .fd {
+    font-family: var(--font-display);
+    font-weight: 500;
+  }
+
+  .fb {
+    font-family: var(--font-body);
+    font-weight: 300;
+  }
+
+  .fi {
+    font-family: var(--font-italic);
+    font-style: italic;
+    font-weight: 300;
+  }
+
   .fm {
     font-family: var(--font-data);
-    font-weight: 700;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
   }
 
-  /* Eyebrow / section label — uppercase tabular Nunito */
+  /* Eyebrow / section label — uppercase tracked Shippori Mincho B1 */
   .kicker {
     font-family: var(--font-data);
-    font-weight: 700;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
     text-transform: uppercase;
-    letter-spacing: 0.16em;
-    font-size: 0.625rem;
-    color: var(--color-ink-mute);
+    letter-spacing: 0.24em;
+    font-size: 0.65rem;
+    color: var(--color-accent);
+  }
+
+  /* Architectural outline CTA button (Forum fill-to-ink hover) */
+  .hop-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 24px;
+    border: 1px solid var(--color-ink);
+    background: transparent;
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease;
+  }
+
+  .hop-cta:hover:not(:disabled) {
+    background: var(--color-ink);
+    color: var(--color-canvas);
+  }
+
+  .hop-cta:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* Subtle fixed film grain for authenticated shells */
+  .hop-grain {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    pointer-events: none;
+    opacity: 0.028;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
 
@@ -143,8 +209,7 @@
 
 .hop-rise { animation: hop-rise 0.42s cubic-bezier(.2,.8,.2,1) both; }
 
-/* Critical rule: never gate content visibility on an animation finishing.
-   Disable all entrance motion + the puff under reduced motion. */
+/* Critical rule: never gate content visibility on an animation finishing. */
 @media (prefers-reduced-motion: reduce) {
   html, body { transition: none !important; }
   .hop-rise { animation: none !important; }

@@ -1,0 +1,19 @@
+# House of Parfum
+
+> House of Parfum is a private personal fragrance archive, perfume wardrobe tracker, daily wear journal, weather-aware scent recommender, and open Perfumery Almanac operated by Axel Nova Ventures (Shah Alam, Malaysia).
+
+## Core Public Pages
+
+- [About House of Parfum](/about): Overview of House of Parfum, its 24,000+ indexed fragrance archive, core features, and interactive Anatomy of a Scent exhibit.
+- [The Shelf — Wardrobe Tracker](/wardrobe): How collectors catalogue full flacons, travel atomizers, and 2 ml discovery decants across seven olfactory families.
+- [The Journal — Wear Diary](/journal): Daily scent logging for sprays, climate performance, longevity, sillage, and personal scent memory.
+- [Daily Ritual — Weather & Mood Pairing](/ritual): Morning fragrance recommendations drawn from what you own, local weather, mood, and rotation across seven olfactory families (Floral, Woody & Oud, Aquatic & Fresh, Spicy & Leather, Powdery & Iris, Citrus, Gourmand).
+- [Anatomy of a Scent](/anatomy): Interactive flacon exhibit, three-stage olfactory pyramid (Top, Heart, Base), and perfume oil concentration matrix (Extrait de Parfum 20–40%, EDP 15–20%, EDT 5–15%, EDC 2–4%, Eau Fraîche 1–3%).
+- [The Perfumery Almanac](/almanac): 12-chapter perfumery reference volume — Chapter 01 (About Perfume) open publicly; Chapters 02–12 unlocked free on sign-in.
+
+## Policy & Contact
+
+- [Contact](/contact): Axel Nova Ventures (202603119899 / CA0420977-U), Shah Alam, Malaysia — baihaqie@axelnova.tech
+- [Privacy Policy](/privacy): Private-by-default data stewardship with zero advertising networks.
+- [Terms & Conditions](/terms): Plain-spoken terms of service.
+- [Cookie Policy](/cookies): Minimal functional storage only.

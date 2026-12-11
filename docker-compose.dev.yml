@@ -62,6 +62,7 @@ services:
     volumes:
       - ./frontend/app:/app/app
       - ./frontend/public:/app/public
+      - ./frontend/server:/app/server
       - ./frontend/nuxt.config.ts:/app/nuxt.config.ts
       - ./frontend/tsconfig.json:/app/tsconfig.json
       - ./frontend/package.json:/app/package.json

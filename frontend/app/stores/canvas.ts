@@ -7,14 +7,13 @@ const KEY = 'hop.mode'
 function applyMode(mode: CanvasMode) {
   if (!import.meta.client) return
   document.documentElement.dataset.mode = mode
-  // Keep the browser chrome in step with the canvas.
   const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.setAttribute('content', mode === 'dark' ? '#1c1a26' : '#f7f5ef')
+  if (meta) meta.setAttribute('content', mode === 'dark' ? '#111112' : '#eae8e4')
 }
 
 export const useCanvasStore = defineStore('canvas', {
   state: () => ({
-    mode: 'light' as CanvasMode,
+    mode: 'dark' as CanvasMode,
     hydrated: false,
   }),
   getters: {
@@ -26,6 +25,9 @@ export const useCanvasStore = defineStore('canvas', {
       const stored = localStorage.getItem(KEY)
       if (stored === 'light' || stored === 'dark') {
         this.mode = stored
+      }
+      else {
+        this.mode = 'dark'
       }
       applyMode(this.mode)
       this.hydrated = true

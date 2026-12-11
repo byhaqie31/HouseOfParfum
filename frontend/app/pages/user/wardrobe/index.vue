@@ -14,20 +14,19 @@ function openBottle(id: string) { navigateTo(`/user/wardrobe/${id}`) }
 
 <template>
   <div>
-    <header class="mb-6 flex items-end justify-between gap-4">
+    <header class="mb-8 flex items-end justify-between gap-4 border-b pb-6" style="border-color: var(--color-rule);">
       <div>
         <div class="kicker">Your vanity</div>
-        <h1 class="fd mt-1" style="font-size: clamp(30px, 6vw, 44px); line-height: 1.05;">Your shelf</h1>
-        <p v-if="wardrobe.count" class="fm mt-2" style="font-size: 12px; color: var(--color-ink-mute);">
-          {{ wardrobe.count }} {{ wardrobe.count === 1 ? 'bottle' : 'bottles' }}
+        <h1 class="fd mt-2 uppercase" style="font-size: clamp(28px, 4.5vw, 42px); line-height: 1.08; letter-spacing: 0.1em;">
+          Your shelf
+        </h1>
+        <p v-if="wardrobe.count" class="fm mt-2 uppercase" style="font-size: 10.5px; letter-spacing: 0.22em; color: var(--color-ink-mute);">
+          {{ wardrobe.count }} {{ wardrobe.count === 1 ? 'bottle' : 'bottles' }} indexed
         </p>
       </div>
-      <NuxtLink
-        to="/user/wardrobe/add"
-        class="hidden items-center gap-2 rounded-full px-5 py-2.5 sm:inline-flex"
-        :style="{ background: houseWorld.gradient, color: houseWorld.onGrad }"
-      >
-        <Icon name="lucide:plus" size="16" /><span class="fb" style="font-weight: 700;">Add a bottle</span>
+      <NuxtLink to="/user/wardrobe/add" class="hop-cta hidden sm:inline-flex">
+        <Icon name="lucide:plus" size="15" />
+        <span>Add a bottle</span>
       </NuxtLink>
     </header>
 
@@ -46,22 +45,18 @@ function openBottle(id: string) { navigateTo(`/user/wardrobe/${id}`) }
     </section>
 
     <!-- empty state -->
-    <section v-else class="mx-auto mt-16 max-w-md text-center">
+    <section v-else class="mx-auto mt-14 max-w-md border p-12 text-center" style="border-color: var(--color-rule); background: var(--color-surface);">
       <div
-        class="mx-auto flex h-52 w-52 items-center justify-center rounded-full border"
-        style="border-color: var(--color-rule); background: var(--color-surface);"
+        class="mx-auto flex h-36 w-36 items-center justify-center border"
+        style="border-color: var(--color-rule); background: var(--color-canvas);"
       >
-        <ScentFlacon :world="houseWorld" :size="96" />
+        <ScentFlacon :world="houseWorld" :size="76" />
       </div>
-      <h2 class="fd mt-10" style="font-size: 30px;">Your shelf is bare.</h2>
-      <p class="fb mt-3 italic" style="font-size: 15px; color: var(--color-ink-soft);">Begin with the bottle you reached for today.</p>
-      <NuxtLink
-        to="/user/wardrobe/add"
-        class="mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3"
-        :style="{ background: houseWorld.gradient, color: houseWorld.onGrad }"
-      >
-        <span class="fb" style="font-weight: 700;">Add your first bottle</span>
-        <Icon name="lucide:arrow-right" size="16" />
+      <h2 class="fd mt-8" style="font-size: 28px;">Your shelf is bare.</h2>
+      <p class="fi mt-2" style="font-size: 18px; color: var(--color-ink-soft);">Begin with the bottle you reached for today.</p>
+      <NuxtLink to="/user/wardrobe/add" class="hop-cta mt-8">
+        <span>Add your first bottle</span>
+        <Icon name="lucide:arrow-right" size="15" />
       </NuxtLink>
     </section>
   </div>

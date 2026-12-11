@@ -51,17 +51,17 @@
       <div class="mt-6">
         <button
           type="button"
-          class="inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] border transition-colors"
+          class="inline-flex items-center gap-2 px-4 py-2.5 fm text-[10px] uppercase tracking-[0.22em] border transition-colors"
           :class="showFilters ? '' : 'bg-paper-deep border-rule text-ink hover:border-ink-soft'"
-          :style="showFilters ? { background: houseWorld.soft, borderColor: houseWorld.accent, color: houseWorld.accent } : undefined"
+          :style="showFilters ? { background: 'var(--color-surface-2)', borderColor: 'var(--color-accent)', color: 'var(--color-accent)' } : undefined"
           @click="showFilters = !showFilters"
         >
           <Icon name="lucide:sliders-horizontal" size="13" />
           Filters
           <span
             v-if="activeFilterCount"
-            class="font-mono text-[9px] rounded-full px-1.5 py-px"
-            :style="{ background: houseWorld.accent, color: 'var(--color-canvas)' }"
+            class="fm text-[9px] px-1.5 py-px"
+            style="background: var(--color-accent); color: var(--color-canvas);"
           >{{ activeFilterCount }}</span>
         </button>
       </div>
@@ -76,9 +76,9 @@
           <div class="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
-              class="px-2.5 py-1 rounded-full font-mono text-[10px] uppercase tracking-widest border transition-colors"
+              class="px-3 py-1 fm text-[10px] uppercase tracking-[0.2em] border transition-colors"
               :class="letter === '' ? '' : 'bg-paper border-rule text-ink-soft hover:border-ink-soft'"
-              :style="letter === '' ? { background: houseWorld.soft, borderColor: houseWorld.accent, color: houseWorld.accent } : undefined"
+              :style="letter === '' ? { background: 'var(--color-surface-2)', borderColor: 'var(--color-accent)', color: 'var(--color-accent)' } : undefined"
               @click="letter = ''"
             >
               All
@@ -87,9 +87,9 @@
               v-for="l in LETTERS"
               :key="l"
               type="button"
-              class="w-7 py-1 rounded-full font-mono text-[10px] border transition-colors"
+              class="w-7 py-1 fm text-[10px] border transition-colors"
               :class="letter === l ? '' : 'bg-paper border-rule text-ink-soft hover:border-ink-soft'"
-              :style="letter === l ? { background: houseWorld.soft, borderColor: houseWorld.accent, color: houseWorld.accent } : undefined"
+              :style="letter === l ? { background: 'var(--color-surface-2)', borderColor: 'var(--color-accent)', color: 'var(--color-accent)' } : undefined"
               @click="letter = l"
             >
               {{ l }}

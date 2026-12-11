@@ -42,7 +42,17 @@ const chapters = ref<FaqChapter[]>([])
 onMounted(async () => {
   try {
     const res = await api.get('/almanac')
-    chapters.value = Array.isArray(res) ? res : (res.data ?? [])
+    const raw = Array.isArray(res) ? res : (res.data ?? [])
+    chapters.value = raw.map((ch: any) => ({
+      id: ch.slug ?? String(ch.id),
+      number: ch.number,
+      title: ch.title,
+      intro: ch.intro,
+      entries: (ch.entries ?? []).map((e: any) => ({
+        q: e.q ?? e.question ?? '',
+        a: e.a ?? e.answer ?? '',
+      })),
+    }))
     if (!chapters.value.length) throw new Error('empty')
   }
   catch {

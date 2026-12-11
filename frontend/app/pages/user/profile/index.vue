@@ -7,8 +7,8 @@
       <!-- Hero -->
       <div class="mt-4 flex items-center gap-4">
         <span
-          class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full"
-          :style="{ background: world.gradient, color: world.onGrad }"
+          class="flex h-14 w-14 shrink-0 items-center justify-center border"
+          style="border-color: var(--color-accent); background: var(--color-accent-soft); color: var(--color-accent);"
         >
           <span class="fd" style="font-size: 20px;">{{ (auth.user?.name?.trim()?.split(/\s+/).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? '').join('')) || '·' }}</span>
         </span>
@@ -98,11 +98,10 @@
             <button
               type="button"
               :disabled="accountSaving"
-              class="flex items-center gap-2 rounded-full px-6 py-2.5 disabled:opacity-40 disabled:cursor-not-allowed"
-              :style="{ background: world.gradient, color: world.onGrad }"
+              class="hop-cta px-6 py-2.5"
               @click="saveAccount"
             >
-              <span class="fb" style="font-weight: 700; font-size: 13px;">{{ accountSaving ? 'Saving…' : 'Save' }}</span>
+              <span>{{ accountSaving ? 'Saving…' : 'Save' }}</span>
             </button>
           </div>
         </section>
@@ -523,22 +522,29 @@ const memberSinceFull = computed(() => {
   })
 })
 
-const handleSignOut = () => {
+const handleSignOut = async () => {
+  try {
+    await api.post('/logout', {})
+  }
+  catch {
+    // Still clear local session if the token was already expired/revoked
+  }
   auth.logout()
-  router.push('/auth/login')
+  await router.push('/auth/login')
 }
 </script>
 
 <style scoped>
 .pref-chip {
-  padding: 0.4rem 0.9rem;
+  padding: 0.45rem 0.95rem;
   border: 1px solid var(--color-rule);
-  border-radius: var(--radius-chip);
+  border-radius: 0;
   font-family: var(--font-data);
-  font-weight: 700;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
-  font-size: 11px;
-  letter-spacing: 0.04em;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   color: var(--color-ink-soft);
   background: var(--color-surface);
   transition: color 0.15s, background-color 0.15s, border-color 0.15s;

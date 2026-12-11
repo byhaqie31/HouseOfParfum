@@ -27,29 +27,33 @@ function modeSwatch(key: ScentFamilyKey, dark: boolean) {
 
 <template>
   <div>
-    <header class="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <header class="mb-8 flex flex-wrap items-end justify-between gap-4 border-b pb-6" style="border-color: var(--color-rule);">
       <div>
         <div class="kicker">Living reference</div>
-        <h1 class="fd mt-1" style="font-size: clamp(28px, 6vw, 42px); line-height: 1.05;">The scent spectrum</h1>
-        <p class="fb mt-2 italic" style="font-size: 14px; color: var(--color-ink-soft);">Seven families, each its own colour world. Every bottle is born from one.</p>
+        <h1 class="fd mt-2 uppercase" style="font-size: clamp(28px, 4.5vw, 42px); line-height: 1.08; letter-spacing: 0.1em;">
+          The scent spectrum
+        </h1>
+        <p class="fi mt-2" style="font-size: 18px; color: var(--color-ink-soft);">
+          Seven olfactory families, each its own chromatic world.
+        </p>
       </div>
 
-      <!-- local daytime / after-dark switch -->
-      <div class="inline-flex rounded-full border p-1" style="border-color: var(--color-rule); background: var(--color-surface);">
+      <!-- sharp architectural mode preview switch -->
+      <div class="inline-flex border" style="border-color: var(--color-rule); background: var(--color-surface);">
         <button
           type="button"
-          class="rounded-full px-4 py-1.5 fb"
-          style="font-size: 12px;"
-          :style="!previewDark ? { background: 'var(--color-ink)', color: 'var(--color-canvas)' } : { color: 'var(--color-ink-soft)' }"
+          class="px-4 py-2 fm uppercase"
+          style="font-size: 10px; letter-spacing: 0.22em;"
+          :style="!previewDark ? { background: 'var(--color-ink)', color: 'var(--color-canvas)' } : { color: 'var(--color-ink-mute)' }"
           @click="previewDark = false"
-        >Daytime</button>
+        >Gallery</button>
         <button
           type="button"
-          class="rounded-full px-4 py-1.5 fb"
-          style="font-size: 12px;"
-          :style="previewDark ? { background: 'var(--color-ink)', color: 'var(--color-canvas)' } : { color: 'var(--color-ink-soft)' }"
+          class="border-l px-4 py-2 fm uppercase"
+          style="font-size: 10px; letter-spacing: 0.22em; border-color: var(--color-rule);"
+          :style="previewDark ? { background: 'var(--color-ink)', color: 'var(--color-canvas)' } : { color: 'var(--color-ink-mute)' }"
           @click="previewDark = true"
-        >After dark</button>
+        >Obsidian</button>
       </div>
     </header>
 
@@ -83,7 +87,7 @@ function modeSwatch(key: ScentFamilyKey, dark: boolean) {
               { label: 'c2', bg: card.world.c2 },
               { label: 'accent', bg: card.world.accent },
             ]" :key="s.label" class="text-center">
-              <span class="block h-10 w-full rounded-lg" :style="{ background: s.bg }" />
+              <span class="block h-10 w-full border" style="border-color: var(--color-rule);" :style="{ background: s.bg }" />
               <span class="fm mt-1 block uppercase" style="font-size: 8px; letter-spacing: 0.1em; color: var(--color-ink-mute);">{{ s.label }}</span>
             </div>
           </div>
@@ -91,8 +95,8 @@ function modeSwatch(key: ScentFamilyKey, dark: boolean) {
           <!-- both-mode mini swatches -->
           <div class="mt-4 flex items-center gap-3">
             <span class="fm" style="font-size: 9px; color: var(--color-ink-mute);">Both modes</span>
-            <span class="h-4 w-8 rounded-full" :style="{ background: modeSwatch(card.key, false).gradient }" title="Daytime" />
-            <span class="h-4 w-8 rounded-full" :style="{ background: modeSwatch(card.key, true).gradient }" title="After dark" />
+            <span class="h-4 w-8 border" style="border-color: var(--color-rule);" :style="{ background: modeSwatch(card.key, false).gradient }" title="Gallery" />
+            <span class="h-4 w-8 border" style="border-color: var(--color-rule);" :style="{ background: modeSwatch(card.key, true).gradient }" title="Obsidian" />
           </div>
 
           <NuxtLink

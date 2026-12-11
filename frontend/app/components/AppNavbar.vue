@@ -298,11 +298,18 @@ onBeforeUnmount(() => {
   document.removeEventListener('keydown', handleEscape)
 })
 
-const handleLogout = () => {
+const handleLogout = async () => {
+  const api = useApi()
+  try {
+    await api.post('/logout', {})
+  }
+  catch {
+    // Still clear local session if token is already invalid
+  }
   auth.logout()
   mobileMenuOpen.value = false
   profileOpen.value = false
-  router.push('/auth/login')
+  await router.push('/auth/login')
 }
 </script>
 
