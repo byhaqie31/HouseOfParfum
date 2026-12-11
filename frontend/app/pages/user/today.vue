@@ -71,13 +71,17 @@ function logBottle(item: typeof wardrobe.items[number]) { logStore.start(item) }
 <template>
   <div>
     <!-- greeting -->
-    <header class="mb-7 flex items-start justify-between gap-4">
+    <header class="mb-8 flex items-end justify-between gap-4 border-b pb-6" style="border-color: var(--color-rule);">
       <div>
-        <h1 class="fd" style="font-size: clamp(28px, 6vw, 40px); line-height: 1.05;">
-          Good {{ greetingWord(now) }}, {{ firstName }}<span :style="{ color: houseWorld.accent }">.</span>
+        <p class="kicker">{{ dateLabel }}</p>
+        <h1 class="fd mt-2" style="font-size: clamp(28px, 4.5vw, 42px); line-height: 1.08; letter-spacing: 0.02em;">
+          Good {{ greetingWord(now) }}, {{ firstName }}<span style="color: var(--color-accent);">.</span>
         </h1>
-        <p class="fm mt-2 uppercase" style="font-size: 11px; letter-spacing: 0.16em; color: var(--color-ink-mute);">{{ dateLabel }}</p>
       </div>
+      <NuxtLink to="/user/wardrobe/add" class="hop-cta hidden sm:inline-flex">
+        <Icon name="lucide:plus" size="14" />
+        <span>Add bottle</span>
+      </NuxtLink>
     </header>
 
     <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-8">
@@ -94,17 +98,17 @@ function logBottle(item: typeof wardrobe.items[number]) { logStore.start(item) }
           />
           <div
             v-else
-            class="rounded-hero border p-8 text-center"
+            class="border p-10 text-center"
             style="border-color: var(--color-rule); background: var(--color-surface);"
           >
-            <h2 class="fd" style="font-size: 28px;">Your shelf is bare.</h2>
-            <p class="fb mt-2 italic" style="font-size: 14px; color: var(--color-ink-soft);">Add a bottle to start a daily pick and a wear journal.</p>
-            <NuxtLink
-              to="/user/wardrobe/add"
-              class="mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5"
-              :style="{ background: houseWorld.gradient, color: houseWorld.onGrad }"
-            >
-              <Icon name="lucide:plus" size="16" /><span class="fb" style="font-weight: 700;">Add a bottle</span>
+            <p class="kicker">YOUR VANITY</p>
+            <h2 class="fd mt-3" style="font-size: 30px;">Your shelf is bare.</h2>
+            <p class="fi mt-2" style="font-size: 18px; color: var(--color-ink-soft);">
+              Add a bottle to begin your daily pick and wear journal.
+            </p>
+            <NuxtLink to="/user/wardrobe/add" class="hop-cta mt-7">
+              <Icon name="lucide:plus" size="15" />
+              <span>Add your first bottle</span>
             </NuxtLink>
           </div>
         </section>
@@ -149,16 +153,22 @@ function logBottle(item: typeof wardrobe.items[number]) { logStore.start(item) }
 
         <!-- field notes — one perfumery fact per day, bridges into the almanac -->
         <section v-if="knowledge">
-          <header class="mb-4">
-            <div class="kicker" :style="{ color: houseWorld.accent }">Field notes</div>
-            <h2 class="fd mt-1" style="font-size: 22px;">One thing about perfume.</h2>
+          <header class="mb-4 flex items-baseline justify-between">
+            <div>
+              <div class="kicker">Field notes</div>
+              <h2 class="fd mt-1.5" style="font-size: 22px;">One thing about perfume.</h2>
+            </div>
           </header>
-          <article class="rounded-panel border p-6 md:p-7" style="border-color: var(--color-rule); background: var(--color-surface);">
-            <div class="kicker" :style="{ color: houseWorld.accent }">{{ knowledge.kicker }}</div>
-            <h3 class="fd mt-2" style="font-size: 22px;">{{ knowledge.title }}</h3>
-            <p class="fb mt-3 italic" style="font-size: 15px; line-height: 1.65; color: var(--color-ink-soft);">{{ knowledge.body }}</p>
-            <NuxtLink to="/user/almanac" class="mt-4 inline-flex items-center gap-2 fb italic" style="font-size: 14px; color: var(--color-ink);">
-              Learn more in the almanac <Icon name="lucide:arrow-right" size="14" />
+          <article class="border p-7 md:p-8" style="border-color: var(--color-rule); background: var(--color-surface);">
+            <div class="kicker">{{ knowledge.kicker }}</div>
+            <h3 class="fd mt-2.5" style="font-size: 23px;">{{ knowledge.title }}</h3>
+            <p class="fi mt-3" style="font-size: 19px; line-height: 1.55; color: var(--color-ink-soft);">{{ knowledge.body }}</p>
+            <NuxtLink
+              to="/user/almanac"
+              class="fm mt-5 inline-flex items-center gap-2 uppercase transition-colors hover:text-[var(--color-accent)]"
+              style="font-size: 10.5px; letter-spacing: 0.24em; color: var(--color-ink);"
+            >
+              Read in the Almanac <Icon name="lucide:arrow-right" size="13" />
             </NuxtLink>
           </article>
         </section>

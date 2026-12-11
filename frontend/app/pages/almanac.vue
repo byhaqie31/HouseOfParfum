@@ -14,9 +14,8 @@
             <p class="fc-eyebrow">PERFUMERY REFERENCE · VOLUME ONE</p>
             <h1 class="fc-display-h1" style="margin-top: 14px;">THE ALMANAC</h1>
             <p class="fc-lead" style="margin-top: 20px; max-width: 60ch;">
-              A twelve-chapter field guide to the perfumed world. Read Chapter 01 in full below —
-              sign in or create a free account to unlock Chapters 02 through 12 and the interactive
-              turn-page edition inside your Vanity.
+              A twelve-chapter bound reference volume to the perfumed world. Click or drag a page corner
+              to read Chapter 01 below — sign in free to unlock Chapters 02 through 12.
             </p>
           </div>
 
@@ -26,12 +25,10 @@
             </p>
             <p class="fc-body" style="font-size: 14.5px; color: var(--fc-ice);">
               <template v-if="auth.isLoggedIn">
-                All {{ chapters.length }} chapters ({{ totalEntries }} entries) are unlocked. Open the interactive
-                flip-book inside your Vanity.
+                All {{ chapters.length }} chapters ({{ totalEntries }} entries) are unlocked inside the volume below.
               </template>
               <template v-else>
-                Sign in to read all {{ chapters.length }} chapters ({{ totalEntries }} entries) covering perfume history,
-                composition, notes, concentration, and storage.
+                Flip through Chapter 01 now, then sign in free to unlock all {{ chapters.length }} chapters ({{ totalEntries }} entries).
               </template>
             </p>
             <NuxtLink
@@ -39,7 +36,7 @@
               class="fc-primary-cta fc-primary-cta--full"
               style="margin-top: 18px;"
             >
-              <span>{{ auth.isLoggedIn ? 'OPEN BOOK EDITION' : 'SIGN IN TO UNLOCK ALL 12' }}</span>
+              <span>{{ auth.isLoggedIn ? 'OPEN IN VANITY' : 'SIGN IN TO UNLOCK ALL 12' }}</span>
               <span class="fc-primary-cta-arrow" aria-hidden="true">
                 <Icon name="lucide:arrow-right" size="16" />
               </span>
@@ -53,15 +50,45 @@
             </NuxtLink>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Search + Chapter Index Strip -->
-        <div class="fc-almanac-controls">
+    <!-- Interactive Bound-Book Reading Stage -->
+    <section class="fc-band fc-band--void fc-book-stage" aria-label="Interactive Almanac flip-book">
+      <div class="fc-container">
+        <div class="fc-book-header">
+          <p class="fc-eyebrow">INTERACTIVE EDITION · VOLUME ONE</p>
+          <p class="fc-book-hint">Click or drag a corner to turn the page.</p>
+        </div>
+
+        <div class="mx-auto max-w-5xl">
+          <ClientOnly>
+            <AlmanacBook
+              v-if="chapters.length"
+              :key="auth.isLoggedIn ? 'full' : 'preview'"
+              :chapters="chapters"
+              :preview-only="!auth.isLoggedIn"
+            />
+            <template #fallback>
+              <div class="fc-book-fallback">
+                Binding the volume…
+              </div>
+            </template>
+          </ClientOnly>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Text Reference (SSR crawlable for SEO/GEO/AEO + Quick Search) -->
+    <section class="fc-band" aria-label="Searchable text reference">
+      <div class="fc-container">
+        <div class="fc-almanac-controls" style="margin-top: 0; margin-bottom: 44px;">
           <div class="fc-search-wrap">
             <Icon name="lucide:search" size="16" class="fc-search-icon" />
             <input
               v-model="query"
               type="search"
-              :placeholder="auth.isLoggedIn ? 'Search all 12 chapters...' : 'Search Chapter 01 or chapter titles...'"
+              :placeholder="auth.isLoggedIn ? 'Search all 12 chapters...' : 'Search Chapter 01 or locked chapter titles...'"
               aria-label="Search the Perfumery Almanac"
               class="fc-search-input"
             >
@@ -84,12 +111,6 @@
             </a>
           </nav>
         </div>
-      </div>
-    </section>
-
-    <!-- Open Chapters (Chapter 01 for guests; all 12 for signed-in members) -->
-    <section class="fc-band" aria-label="Open Almanac chapters">
-      <div class="fc-container">
         <div v-if="!filteredOpenChapters.length && !matchingLockedChapters.length" class="fc-empty">
           <p class="fc-eyebrow">NO MATCHING ENTRIES</p>
           <p class="fc-body" style="margin-top: 10px;">
@@ -203,6 +224,7 @@
 </template>
 
 <script setup lang="ts">
+import AlmanacBook from '~/components/AlmanacBook.vue'
 import EditorialJoinBand from '~/components/EditorialJoinBand.vue'
 import { PERFUME_FAQ, type FaqChapter } from '~/data/perfume-faq'
 
@@ -337,6 +359,34 @@ const visibleEntryCount = computed(() =>
 
 .fc-almanac-sub-cta:hover {
   color: var(--fc-sandstone);
+}
+
+.fc-book-stage {
+  background: radial-gradient(ellipse 70% 55% at 50% 25%, rgba(246, 226, 206, 0.06) 0%, transparent 70%), var(--fc-void);
+}
+
+.fc-book-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.fc-book-hint {
+  margin: 8px 0 0;
+  font-family: var(--fc-display-italic);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 18px;
+  color: var(--fc-flint);
+}
+
+.fc-book-fallback {
+  padding: 120px 24px;
+  text-align: center;
+  font-family: var(--fc-cond);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--fc-flint);
 }
 
 .fc-almanac-controls {

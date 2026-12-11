@@ -44,21 +44,21 @@ onBeforeUnmount(() => {
         }"
       >
         <div
-          class="hop-modal-panel relative max-h-[92vh] w-full overflow-y-auto rounded-t-modal border sm:rounded-modal"
+          class="hop-modal-panel relative max-h-[92vh] w-full overflow-y-auto border"
           :style="{
             maxWidth: `${maxWidth}px`,
             background: 'var(--color-canvas)',
-            borderColor: 'var(--color-rule)',
+            borderColor: 'var(--color-rule-strong)',
           }"
         >
           <button
             type="button"
-            class="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border"
-            style="border-color: var(--color-rule); background: var(--color-surface); color: var(--color-ink-soft);"
+            class="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full border transition-colors hover:border-[var(--color-ink)] hover:text-[var(--color-ink)]"
+            style="border-color: var(--color-rule-strong); background: var(--color-surface); color: var(--color-ink-soft);"
             aria-label="Close"
             @click="close"
           >
-            <Icon name="lucide:x" size="18" />
+            <Icon name="lucide:x" size="15" />
           </button>
           <slot />
         </div>

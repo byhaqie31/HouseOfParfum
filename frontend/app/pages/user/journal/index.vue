@@ -41,9 +41,11 @@ function openEntry(e: JournalEntry) {
 
 <template>
   <div>
-    <header class="mb-6">
+    <header class="mb-8 border-b pb-6" style="border-color: var(--color-rule);">
       <div class="kicker">Your wear log</div>
-      <h1 class="fd mt-1" style="font-size: clamp(30px, 6vw, 44px); line-height: 1.05;">Journal</h1>
+      <h1 class="fd mt-2 uppercase" style="font-size: clamp(28px, 4.5vw, 42px); line-height: 1.08; letter-spacing: 0.1em;">
+        Journal
+      </h1>
     </header>
 
     <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-8">
@@ -76,9 +78,8 @@ function openEntry(e: JournalEntry) {
                   <span class="fm" style="font-size: 11px; color: var(--color-ink-soft);">{{ formatTime(e.worn_at) }}</span>
                   <span
                     v-if="e.longevity"
-                    class="rounded-full px-2 py-0.5 fm uppercase"
-                    style="font-size: 9px; letter-spacing: 0.1em;"
-                    :style="{ background: entryWorld(e).soft, color: entryWorld(e).accent }"
+                    class="border px-2 py-0.5 fm uppercase"
+                    style="font-size: 8.5px; letter-spacing: 0.18em; border-color: var(--color-rule); color: var(--color-accent);"
                   >{{ longevityLabel(e.longevity) }}</span>
                 </div>
                 <div class="kicker mt-1.5">{{ e.brand }}</div>

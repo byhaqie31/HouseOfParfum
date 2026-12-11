@@ -72,17 +72,24 @@ async function submit() {
 <template>
   <AppModal v-model="open" :max-width="860" label="Log a wear">
     <div v-if="item" class="grid md:grid-cols-[320px_1fr]">
-      <!-- gradient spray panel -->
+      <!-- obsidian spray stage with subtle radial scent aura -->
       <div
-        class="flex flex-col items-center justify-center gap-6 p-8"
-        :style="{ background: world.bloom, color: world.onGrad }"
+        class="relative flex flex-col items-center justify-center gap-6 border-b p-8 md:border-b-0 md:border-r"
+        style="border-color: var(--color-rule); background: var(--color-surface);"
       >
-        <div class="text-center">
-          <div class="fm uppercase" style="font-size: 10px; letter-spacing: 0.18em; opacity: 0.8;">{{ item.brand }}</div>
-          <div class="fd mt-1" style="font-size: 26px;">{{ item.name }}</div>
+        <div
+          class="pointer-events-none absolute inset-0"
+          :style="{ background: `radial-gradient(ellipse 80% 70% at 50% 45%, color-mix(in oklab, ${world.c1} 22%, transparent) 0%, transparent 72%)` }"
+          aria-hidden="true"
+        />
+        <div class="relative z-10 text-center">
+          <div class="kicker">{{ item.brand }}</div>
+          <div class="fd mt-1.5" style="font-size: 25px; color: var(--color-ink);">{{ item.name }}</div>
         </div>
-        <SprayControl v-model="sprays" :world="world" />
-        <p class="fb text-center italic" style="font-size: 12px; opacity: 0.85;">Tap to spray. Each tap counts a press.</p>
+        <SprayControl v-model="sprays" :world="world" class="relative z-10" />
+        <p class="fi relative z-10 text-center" style="font-size: 15px; color: var(--color-ink-soft);">
+          Tap to spray. Each press counts one application.
+        </p>
       </div>
 
       <!-- form -->
@@ -158,12 +165,11 @@ async function submit() {
 
         <button
           type="button"
-          class="mt-6 flex w-full items-center justify-center gap-2 rounded-full py-3.5 disabled:opacity-60"
-          :style="{ background: world.gradient, color: world.onGrad }"
+          class="hop-cta mt-6 w-full"
           :disabled="saving"
           @click="submit"
         >
-          <Icon v-if="done" name="lucide:check" size="18" />
+          <Icon v-if="done" name="lucide:check" size="16" />
           <Icon v-else name="lucide:spray-can" size="18" />
           <span class="fb" style="font-size: 15px; font-weight: 700;">{{ done ? 'Logged' : 'Log this wear' }}</span>
         </button>

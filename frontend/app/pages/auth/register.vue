@@ -1,103 +1,126 @@
 <template>
-  <div class="grid min-h-screen grid-cols-1 md:grid-cols-12" style="background: var(--color-canvas);">
+  <div class="auth-shell">
+    <div class="hop-grain" aria-hidden="true" />
 
-    <!-- ── Brand / visual panel (shares the login hero) ─────────────────────-->
-    <aside class="relative hidden overflow-hidden md:col-span-7 md:flex md:flex-col md:justify-between md:p-12 lg:p-16">
-      <div class="absolute inset-0" style="background:
-        radial-gradient(110% 90% at 18% 12%, oklch(0.96 0.06 350 / 0.85) 0%, transparent 55%),
-        linear-gradient(150deg, oklch(0.86 0.11 350) 0%, oklch(0.74 0.11 38) 100%);" />
-
+    <!-- Left architectural visual panel -->
+    <aside class="auth-aside">
       <img
         v-show="!heroFailed"
         :src="heroSrc"
         alt=""
         aria-hidden="true"
-        class="absolute inset-0 h-full w-full object-cover"
+        class="auth-aside-img"
         @error="heroFailed = true"
       >
+      <div class="auth-aside-scrim" aria-hidden="true" />
+      <div class="auth-aside-frame" aria-hidden="true" />
 
-      <div class="absolute inset-0" style="background:
-        linear-gradient(to top, color-mix(in oklab, oklch(0.16 0.03 320) 64%, transparent) 0%, transparent 50%),
-        linear-gradient(to bottom, color-mix(in oklab, oklch(0.16 0.03 320) 34%, transparent) 0%, transparent 24%);" />
-
-      <NuxtLink to="/about" class="fd relative z-10" style="font-size: 22px; color: oklch(0.99 0.004 90);">
-        House of Parfum
-      </NuxtLink>
-
-      <div class="relative z-10 max-w-xl">
-        <h1 class="fd" style="font-size: clamp(36px, 4.4vw, 58px); line-height: 1.06; color: oklch(0.99 0.004 90);">
-          Begin your shelf.
-          <em style="color: oklch(0.99 0.004 90 / 0.78);">One bottle at a time.</em>
-        </h1>
-        <p class="fb mt-7 max-w-md" style="font-size: 15px; line-height: 1.6; color: oklch(0.99 0.004 90 / 0.82);">
-          A quiet space to record what you wear, how it sits with you, and what to reach for tomorrow.
-        </p>
-        <NuxtLink
-          to="/about"
-          class="fm mt-9 inline-flex items-center gap-2 uppercase"
-          style="font-size: 11px; letter-spacing: 0.16em; color: oklch(0.99 0.004 90);"
-        >
-          Learn more
-          <Icon name="lucide:arrow-right" size="14" />
+      <div class="auth-aside-top">
+        <NuxtLink to="/about" class="auth-brand">
+          <img src="/images/hop-crest-white.png" alt="" class="auth-crest">
+          <span class="auth-wordmark">HOUSE OF PARFUM</span>
+        </NuxtLink>
+        <NuxtLink to="/about" class="auth-back-link">
+          <Icon name="lucide:arrow-left" size="13" />
+          <span>ABOUT</span>
         </NuxtLink>
       </div>
 
-      <p class="fm relative z-10" style="font-size: 11px; color: oklch(0.99 0.004 90 / 0.7);">
-        © {{ new Date().getFullYear() }} Axel Nova Ventures
-      </p>
+      <div class="auth-aside-copy">
+        <p class="auth-eyebrow">NEW COLLECTOR ARCHIVE</p>
+        <h1 class="auth-headline">
+          Begin your shelf.
+          <em>One bottle at a time.</em>
+        </h1>
+        <p class="auth-lead">
+          A private space to catalogue your fragrances, log daily wears,
+          and unlock all twelve chapters of The Perfumery Almanac — free by default.
+        </p>
+      </div>
+
+      <div class="auth-aside-bottom">
+        <span>&copy; {{ new Date().getFullYear() }} HOUSE OF PARFUM &middot; AXEL NOVA VENTURES</span>
+        <NuxtLink to="/wardrobe" class="auth-aside-link">PREVIEW THE SHELF →</NuxtLink>
+      </div>
     </aside>
 
-    <!-- ── Form panel ───────────────────────────────────────────────────── -->
-    <section class="col-span-1 flex items-center justify-center px-6 py-12 md:col-span-5 md:py-16">
-      <div class="w-full max-w-sm">
-        <NuxtLink to="/about" class="fd mb-10 block text-center md:hidden" style="font-size: 24px; color: var(--color-ink);">
-          House of Parfum
+    <!-- Right form panel -->
+    <section class="auth-main">
+      <div class="auth-card">
+        <NuxtLink to="/about" class="auth-mobile-brand">
+          <img src="/images/hop-crest-white.png" alt="" class="auth-crest">
+          <span>HOUSE OF PARFUM</span>
         </NuxtLink>
 
-        <h2 class="fd" style="font-size: 30px; line-height: 1.1; color: var(--color-ink);">Create an account</h2>
-        <p class="fb mt-2" style="font-size: 14px; color: var(--color-ink-soft);">Takes less than a minute.</p>
+        <p class="auth-form-eyebrow">CREATE ACCOUNT</p>
+        <h2 class="auth-form-title">Enter the House</h2>
+        <p class="auth-form-sub">Takes less than a minute. Private by default.</p>
 
-        <form class="mt-8 space-y-4" @submit.prevent="handleRegister">
-          <div>
-            <label for="name" class="fm mb-2 block uppercase" style="font-size: 10px; letter-spacing: 0.16em; color: var(--color-ink-soft);">Name</label>
-            <input id="name" v-model="form.name" type="text" required autocomplete="name" placeholder="Your name" class="auth-input fb">
+        <form class="auth-form" @submit.prevent="handleRegister">
+          <div class="auth-field">
+            <label for="name" class="auth-label">NAME</label>
+            <input
+              id="name"
+              v-model="form.name"
+              type="text"
+              required
+              autocomplete="name"
+              placeholder="Your name"
+              class="auth-input"
+            >
           </div>
 
-          <div>
-            <label for="email" class="fm mb-2 block uppercase" style="font-size: 10px; letter-spacing: 0.16em; color: var(--color-ink-soft);">Email</label>
-            <input id="email" v-model="form.email" type="email" required autocomplete="email" placeholder="you@example.com" class="auth-input fb">
+          <div class="auth-field">
+            <label for="email" class="auth-label">EMAIL</label>
+            <input
+              id="email"
+              v-model="form.email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="you@example.com"
+              class="auth-input"
+            >
           </div>
 
-          <div>
-            <label for="password" class="fm mb-2 block uppercase" style="font-size: 10px; letter-spacing: 0.16em; color: var(--color-ink-soft);">Password</label>
-            <input id="password" v-model="form.password" type="password" required autocomplete="new-password" placeholder="••••••••" class="auth-input fb">
+          <div class="auth-field">
+            <label for="password" class="auth-label">PASSWORD</label>
+            <input
+              id="password"
+              v-model="form.password"
+              type="password"
+              required
+              autocomplete="new-password"
+              placeholder="••••••••"
+              class="auth-input"
+            >
           </div>
 
-          <div>
-            <label for="password_confirmation" class="fm mb-2 block uppercase" style="font-size: 10px; letter-spacing: 0.16em; color: var(--color-ink-soft);">Confirm password</label>
-            <input id="password_confirmation" v-model="form.password_confirmation" type="password" required autocomplete="new-password" placeholder="••••••••" class="auth-input fb">
+          <div class="auth-field">
+            <label for="password_confirmation" class="auth-label">CONFIRM PASSWORD</label>
+            <input
+              id="password_confirmation"
+              v-model="form.password_confirmation"
+              type="password"
+              required
+              autocomplete="new-password"
+              placeholder="••••••••"
+              class="auth-input"
+            >
           </div>
 
-          <p v-if="error" class="fb" style="font-size: 13px; color: oklch(0.6 0.15 25);">{{ error }}</p>
+          <p v-if="error" class="auth-error">{{ error }}</p>
 
-          <button type="submit" :disabled="submitting" class="auth-submit fm uppercase">
-            {{ submitting ? 'Creating account…' : 'Create account' }}
+          <button type="submit" :disabled="submitting" class="auth-submit">
+            <span>{{ submitting ? 'CREATING ACCOUNT…' : 'CREATE ACCOUNT' }}</span>
+            <Icon name="lucide:arrow-right" size="15" />
           </button>
         </form>
 
-        <p class="fm mt-8 text-center uppercase" style="font-size: 10px; letter-spacing: 0.14em; color: var(--color-ink-soft);">
-          Already a member?
-          <NuxtLink to="/auth/login" class="ml-1" style="color: var(--color-accent-deep);">Sign in</NuxtLink>
-        </p>
-
-        <NuxtLink
-          to="/about"
-          class="fm mt-8 flex items-center justify-center gap-2 uppercase md:hidden"
-          style="font-size: 10px; letter-spacing: 0.14em; color: var(--color-ink-soft);"
-        >
-          Learn more
-          <Icon name="lucide:arrow-right" size="14" />
-        </NuxtLink>
+        <div class="auth-switch">
+          <span>ALREADY A MEMBER?</span>
+          <NuxtLink to="/auth/login" class="auth-switch-link">SIGN IN →</NuxtLink>
+        </div>
       </div>
     </section>
   </div>
@@ -105,17 +128,23 @@
 
 <script setup lang="ts">
 definePageMeta({ layout: 'auth', middleware: 'guest' })
+useHead({ title: 'Create Account' })
 
-// Shares the login hero. Want a distinct image for register? Save it as
-// public/auth/register-hero.png and point heroSrc at it.
 const heroSrc = '/auth/login-hero.png'
 const heroFailed = ref(false)
 
 const api = useApi()
 const auth = useAuthStore()
 const router = useRouter()
+const route = useRoute()
 
-const form = reactive({ name: '', email: '', password: '', password_confirmation: '' })
+const initialEmail = typeof route.query.email === 'string' ? route.query.email : ''
+const form = reactive({
+  name: '',
+  email: initialEmail,
+  password: '',
+  password_confirmation: '',
+})
 const error = ref('')
 const submitting = ref(false)
 
@@ -127,43 +156,338 @@ const handleRegister = async () => {
     auth.setToken(data.token)
     auth.setUser(data.user)
     await router.push('/user/today')
-  } catch (_e) {
+  }
+  catch (_e) {
     error.value = 'Registration failed. Please check your details.'
-  } finally {
+  }
+  finally {
     submitting.value = false
   }
 }
 </script>
 
 <style scoped>
+.auth-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  background: #111112;
+  color: #ffffff;
+}
+
+.auth-aside {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 44px 52px;
+  background: #050506;
+  border-right: 1px solid rgba(237, 237, 237, 0.16);
+  overflow: hidden;
+}
+
+.auth-aside-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  filter: grayscale(0.75) contrast(1.16) brightness(0.62);
+}
+
+.auth-aside-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(11, 11, 12, 0.72) 0%, rgba(11, 11, 12, 0.18) 42%, rgba(11, 11, 12, 0.86) 100%);
+}
+
+.auth-aside-frame {
+  position: absolute;
+  inset: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.auth-aside-top,
+.auth-aside-copy,
+.auth-aside-bottom {
+  position: relative;
+  z-index: 3;
+}
+
+.auth-aside-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.auth-crest {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.auth-wordmark {
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.auth-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-data);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.auth-back-link:hover {
+  color: #f6e2ce;
+}
+
+.auth-aside-copy {
+  max-width: 520px;
+}
+
+.auth-eyebrow {
+  margin: 0 0 16px;
+  font-family: var(--font-data);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: #f6e2ce;
+}
+
+.auth-headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(30px, 3.3vw, 46px);
+  line-height: 1.18;
+  color: #ffffff;
+}
+
+.auth-headline em {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-weight: 300;
+  color: #f6e2ce;
+}
+
+.auth-lead {
+  margin: 22px 0 0;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.72;
+  color: rgba(226, 226, 226, 0.84);
+  max-width: 44ch;
+}
+
+.auth-aside-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-data);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.auth-aside-link {
+  color: #f6e2ce;
+  text-decoration: none;
+}
+
+.auth-aside-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.auth-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+  background: #111112;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-mobile-brand {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 36px;
+  text-decoration: none;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 0.24em;
+}
+
+.auth-form-eyebrow {
+  margin: 0;
+  font-family: var(--font-data);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: #f6e2ce;
+}
+
+.auth-form-title {
+  margin: 12px 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.auth-form-sub {
+  margin: 10px 0 0;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 15px;
+  color: #8a8a8a;
+}
+
+.auth-form {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.auth-label {
+  font-family: var(--font-data);
+  font-size: 10.5px;
+  letter-spacing: 0.24em;
+  color: #c8c8cc;
+}
+
 .auth-input {
   width: 100%;
-  background: var(--color-surface);
-  border: 1px solid var(--color-rule);
-  border-radius: var(--radius-field);
-  padding: 12px 14px;
-  font-size: 14px;
-  color: var(--color-ink);
+  height: 48px;
+  padding: 0 16px;
+  background: #161618;
+  border: 1px solid rgba(237, 237, 237, 0.22);
+  border-radius: 0;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 15px;
+  color: #ffffff;
   outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
-.auth-input::placeholder { color: var(--color-ink-mute); }
+
+.auth-input::placeholder {
+  color: #6d6f72;
+}
+
 .auth-input:focus {
-  border-color: var(--color-accent);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent) 18%, transparent);
+  border-color: #f6e2ce;
+  background: #1c1c1f;
+}
+
+.auth-error {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: #f08a80;
 }
 
 .auth-submit {
+  margin-top: 6px;
   width: 100%;
-  border-radius: var(--radius-field);
-  padding: 14px;
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  color: var(--color-canvas);
-  background: linear-gradient(150deg, var(--color-accent) 0%, var(--color-accent-deep) 100%);
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid #ffffff;
+  background: transparent;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.24s ease, color 0.24s ease;
 }
-.auth-submit:hover { opacity: 0.92; }
-.auth-submit:active { transform: translateY(1px); }
-.auth-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.auth-submit:hover:not(:disabled) {
+  background: #ffffff;
+  color: #111112;
+}
+
+.auth-submit:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.auth-switch {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(237, 237, 237, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-data);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: #8a8a8a;
+}
+
+.auth-switch-link {
+  color: #f6e2ce;
+  text-decoration: none;
+}
+
+.auth-switch-link:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 960px) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-aside {
+    display: none;
+  }
+
+  .auth-mobile-brand {
+    display: inline-flex;
+    width: 100%;
+  }
+}
 </style>

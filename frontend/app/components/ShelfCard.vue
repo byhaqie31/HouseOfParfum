@@ -20,7 +20,6 @@ let pointerId: number | null = null
 let moved = false
 
 function onDown(e: PointerEvent) {
-  // Only engage for touch / pen; mouse uses the hover Log button on web.
   if (e.pointerType === 'mouse') return
   startX = e.clientX
   pointerId = e.pointerId
@@ -31,7 +30,7 @@ function onMove(e: PointerEvent) {
   if (!dragging.value || e.pointerId !== pointerId) return
   const dx = e.clientX - startX
   if (Math.abs(dx) > 4) moved = true
-  dragX.value = Math.max(-110, Math.min(0, dx)) // left-only
+  dragX.value = Math.max(-110, Math.min(0, dx))
 }
 function onUp(e: PointerEvent) {
   if (!dragging.value || e.pointerId !== pointerId) return
@@ -40,37 +39,36 @@ function onUp(e: PointerEvent) {
   if (dragX.value <= -THRESHOLD) {
     emit('log', props.item)
   }
-  dragX.value = 0 // spring back
+  dragX.value = 0
 }
 
 function onClick() {
-  if (moved) return // was a swipe, not a tap
+  if (moved) return
   emit('open', props.item)
 }
 </script>
 
 <template>
-  <div class="relative overflow-hidden rounded-panel">
+  <div class="relative overflow-hidden">
     <!-- action layer revealed by a left swipe -->
     <div
       class="absolute inset-0 flex items-center justify-end pr-6"
-      :style="{ background: world.gradient, color: world.onGrad }"
+      style="background: var(--color-surface-2); color: var(--color-accent);"
       aria-hidden="true"
     >
-      <span class="inline-flex items-center gap-1.5 fm uppercase" style="font-size: 11px; letter-spacing: 0.14em;">
-        <Icon name="lucide:spray-can" size="18" /> Log
+      <span class="inline-flex items-center gap-2 fm uppercase" style="font-size: 10.5px; letter-spacing: 0.22em;">
+        <Icon name="lucide:spray-can" size="15" /> Log
       </span>
     </div>
 
-    <!-- the card -->
+    <!-- Architectural bottle card -->
     <div
-      class="group relative cursor-pointer rounded-panel border p-4 hover:-translate-y-1"
-      :class="dragging ? '' : 'transition-transform duration-300 ease-[cubic-bezier(.2,.8,.2,1)]'"
+      class="shelf-card group relative cursor-pointer border p-5"
+      :class="dragging ? '' : 'transition-all duration-250 ease-out'"
       :style="{
         transform: `translateX(${dragX}px)`,
         background: 'var(--color-surface)',
         borderColor: 'var(--color-rule)',
-        boxShadow: dragX === 0 ? 'none' : `0 14px 30px -20px ${world.c2}`,
       }"
       role="button"
       tabindex="0"
@@ -82,39 +80,65 @@ function onClick() {
       @keydown.enter="emit('open', item)"
     >
       <div class="flex items-start justify-between">
-        <ScentOrb :world="world" :size="14" />
-        <ScentFlacon :world="world" :size="40" :glow="false" />
+        <div class="flex items-center gap-2">
+          <ScentOrb :world="world" :size="10" />
+          <span class="fm uppercase" style="font-size: 9px; letter-spacing: 0.22em; color: var(--color-ink-mute);">
+            {{ world.family.label }}
+          </span>
+        </div>
+        <ScentFlacon :world="world" :size="36" :glow="false" />
       </div>
 
-      <div class="mt-3">
-        <div class="kicker">{{ item.brand }}</div>
-        <h3 class="fd mt-0.5 leading-tight" style="font-size: 20px;">{{ item.name }}</h3>
+      <div class="mt-4">
+        <div class="kicker" style="font-size: 9.5px; letter-spacing: 0.22em;">{{ item.brand }}</div>
+        <h3 class="fd mt-1 leading-snug" style="font-size: 19px; color: var(--color-ink);">{{ item.name }}</h3>
         <p
           v-if="item.tagline"
-          class="fb mt-1 line-clamp-2 italic"
-          style="font-size: 12.5px; color: var(--color-ink-soft);"
+          class="fi mt-1.5 line-clamp-2"
+          style="font-size: 14px; color: var(--color-ink-soft);"
         >{{ item.tagline }}</p>
       </div>
 
-      <div class="mt-4 flex items-center justify-between border-t pt-3" style="border-color: var(--color-rule);">
-        <span class="fm" style="font-size: 12px; color: var(--color-ink-mute);">{{ wears }} {{ wears === 1 ? 'wear' : 'wears' }}</span>
+      <div class="mt-5 flex items-center justify-between border-t pt-3.5" style="border-color: var(--color-rule);">
+        <span class="fm uppercase" style="font-size: 10px; letter-spacing: 0.2em; color: var(--color-ink-mute);">
+          {{ wears }} {{ wears === 1 ? 'wear' : 'wears' }}
+        </span>
 
-        <!-- web: hover-to-log button; mobile: last-worn text -->
         <button
           type="button"
-          class="hidden items-center gap-1.5 rounded-full px-3 py-1 md:inline-flex"
-          :style="{ background: world.soft, color: world.accent }"
+          class="shelf-log-btn hidden items-center gap-1.5 border px-3 py-1.5 md:inline-flex"
           @click.stop="emit('log', item)"
         >
-          <Icon name="lucide:spray-can" size="14" />
-          <span class="fb" style="font-size: 12px;">Log</span>
+          <Icon name="lucide:spray-can" size="12" />
+          <span class="fm uppercase" style="font-size: 9.5px; letter-spacing: 0.22em;">Log</span>
         </button>
+
         <span
-          class="fb md:hidden"
-          style="font-size: 12px;"
-          :style="{ color: lastWorn ? world.accent : 'var(--color-ink-mute)' }"
-        >{{ lastWorn ? relativeDay(lastWorn) : 'not worn yet' }}</span>
+          class="fm uppercase md:hidden"
+          style="font-size: 9.5px; letter-spacing: 0.16em;"
+          :style="{ color: lastWorn ? 'var(--color-accent)' : 'var(--color-ink-mute)' }"
+        >{{ lastWorn ? relativeDay(lastWorn) : 'Unworn' }}</span>
       </div>
     </div>
   </div>
 </template>
+
+<style scoped>
+.shelf-card:hover {
+  background: var(--color-surface-2) !important;
+  border-color: var(--color-rule-strong) !important;
+}
+
+.shelf-log-btn {
+  border-color: var(--color-rule-strong);
+  color: var(--color-ink);
+  background: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.shelf-log-btn:hover {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-canvas);
+}
+</style>

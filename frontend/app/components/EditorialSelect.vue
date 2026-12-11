@@ -140,7 +140,7 @@ onBeforeUnmount(() => {
   border-radius: var(--radius-field);
   padding: 0 14px;
   text-align: left;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-data);
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -191,7 +191,7 @@ onBeforeUnmount(() => {
   background: var(--color-paper-deep);
   border: none;
   border-bottom: 1px solid var(--color-rule);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-data);
   font-size: 11px;
   color: var(--color-ink);
   outline: none;
@@ -219,7 +219,7 @@ onBeforeUnmount(() => {
   border: none;
   border-bottom: 1px solid var(--color-rule);
   text-align: left;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-data);
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -247,7 +247,7 @@ onBeforeUnmount(() => {
 }
 .option-empty {
   padding: 12px 14px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-data);
   font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;

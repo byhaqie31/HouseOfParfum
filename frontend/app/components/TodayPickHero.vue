@@ -4,57 +4,99 @@ import type { WardrobeItem } from '~/stores/wardrobe'
 const props = defineProps<{ item: WardrobeItem; size?: 'default' | 'large' }>()
 const emit = defineEmits<{ open: [item: WardrobeItem]; log: [item: WardrobeItem] }>()
 
-const { worldFor, isDark } = useScentWorld()
+const { worldFor } = useScentWorld()
 const world = worldFor(() => props.item.family ?? 'woody', () => props.item.id + props.item.name)
 
-// Button: filled with onGrad; label is the gradient's dark stop by day, near-black after dark.
-const buttonText = computed(() => (isDark.value ? 'oklch(0.2 0.02 285)' : world.value.c2))
-const nameSize = computed(() => (props.size === 'large' ? 'clamp(34px, 5vw, 52px)' : 'clamp(30px, 8vw, 38px)'))
+const nameSize = computed(() => (props.size === 'large' ? 'clamp(30px, 4.2vw, 48px)' : 'clamp(26px, 6vw, 34px)'))
 </script>
 
 <template>
   <div
-    class="relative cursor-pointer overflow-hidden rounded-hero p-6 md:p-9"
-    :style="{
-      background: world.bloom,
-      color: world.onGrad,
-      boxShadow: isDark ? `0 0 60px -20px ${world.c1}` : `0 22px 60px -28px ${world.c2}`,
-    }"
+    class="pick-stage relative cursor-pointer overflow-hidden border p-7 md:p-10"
+    style="border-color: var(--color-rule-strong); background: var(--color-surface);"
     @click="emit('open', item)"
   >
-    <div class="flex items-start justify-between gap-4">
+    <!-- Subtle atmospheric radial scent aura in top-right -->
+    <div
+      class="pointer-events-none absolute inset-0"
+      :style="{
+        background: `radial-gradient(ellipse 60% 70% at 88% 18%, color-mix(in oklab, ${world.c1} 22%, transparent) 0%, transparent 70%)`,
+      }"
+      aria-hidden="true"
+    />
+
+    <!-- Crisp 1px architectural left accent hairline -->
+    <div
+      class="pointer-events-none absolute inset-y-0 left-0 w-0.5"
+      :style="{ background: world.accent }"
+      aria-hidden="true"
+    />
+
+    <div class="relative z-10 flex items-start justify-between gap-6">
       <div class="min-w-0">
-        <div class="fm uppercase" style="font-size: 11px; letter-spacing: 0.18em; opacity: 0.8;">{{ item.brand }}</div>
-        <h2 class="fd mt-1 leading-[1.05]" :style="{ fontSize: nameSize }">{{ item.name }}</h2>
+        <div class="kicker" style="color: var(--color-accent);">
+          TODAY'S PICK &middot; {{ item.brand }}
+        </div>
+        <h2
+          class="fd mt-3 leading-[1.08]"
+          :style="{ fontSize: nameSize, color: 'var(--color-ink)', letterSpacing: '0.04em' }"
+        >
+          {{ item.name }}
+        </h2>
         <p
           v-if="item.tagline"
-          class="fb mt-2 italic"
-          style="font-size: 15px; opacity: 0.92; max-width: 30ch;"
-        >{{ item.tagline }}</p>
+          class="fi mt-3"
+          style="font-size: 19px; line-height: 1.45; color: var(--color-ink-soft); max-width: 38ch;"
+        >
+          {{ item.tagline }}
+        </p>
       </div>
-      <ScentFlacon :world="world" :size="size === 'large' ? 70 : 56" />
+
+      <div
+        class="hidden shrink-0 items-center justify-center border p-4 sm:flex"
+        style="border-color: var(--color-rule); background: var(--color-canvas);"
+      >
+        <ScentFlacon :world="world" :size="size === 'large' ? 66 : 52" />
+      </div>
     </div>
 
-    <!-- family meta row -->
-    <div class="mt-5 flex items-center gap-2" style="opacity: 0.92;">
+    <!-- Family & concentration telemetry row -->
+    <div
+      class="relative z-10 mt-6 flex flex-wrap items-center gap-3 border-t pt-5"
+      style="border-color: var(--color-rule);"
+    >
       <span
         class="inline-block rounded-full"
-        :style="{ width: '11px', height: '11px', background: world.c1, boxShadow: `0 0 0 2px ${world.onGrad}` }"
+        :style="{ width: '8px', height: '8px', background: world.c1 }"
       />
-      <span class="fm uppercase" style="font-size: 10px; letter-spacing: 0.16em;">{{ world.family.label }}</span>
-      <span v-if="item.concentration" style="opacity: 0.6;">·</span>
-      <span v-if="item.concentration" class="fb" style="font-size: 12px;">{{ item.concentration }}</span>
+      <span class="fm uppercase" style="font-size: 10.5px; letter-spacing: 0.24em; color: var(--color-ink);">
+        {{ world.family.label }}
+      </span>
+      <span v-if="item.concentration" style="color: var(--color-ink-mute);">/</span>
+      <span v-if="item.concentration" class="fm uppercase" style="font-size: 10.5px; letter-spacing: 0.2em; color: var(--color-ink-mute);">
+        {{ item.concentration }}
+      </span>
     </div>
 
-    <button
-      type="button"
-      class="mt-6 flex w-full items-center justify-center gap-2 rounded-full py-3.5 active:scale-[0.99]"
-      style="transition: transform 0.12s ease;"
-      :style="{ background: world.onGrad, color: buttonText }"
-      @click.stop="emit('log', item)"
-    >
-      <Icon name="lucide:spray-can" size="18" />
-      <span class="fb" style="font-size: 15px; font-weight: 700;">Spray on and log</span>
-    </button>
+    <div class="relative z-10 mt-6 flex flex-wrap items-center gap-4">
+      <button
+        type="button"
+        class="hop-cta flex-1"
+        @click.stop="emit('log', item)"
+      >
+        <Icon name="lucide:spray-can" size="15" />
+        <span>Spray on and log</span>
+      </button>
+    </div>
   </div>
 </template>
+
+<style scoped>
+.pick-stage {
+  transition: border-color 0.25s ease;
+}
+
+.pick-stage:hover {
+  border-color: var(--color-accent);
+}
+</style>
