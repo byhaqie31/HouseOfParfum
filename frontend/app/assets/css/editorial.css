@@ -2,7 +2,7 @@
    HOUSE OF PARFUM — Obsidian Architectural Editorial System
    Shared across all public marketing, SEO, GEO, and AEO pages via
    layouts/editorial.vue. Sharp 0px geometry, hairline dividers,
-   Shippori Mincho B1 / Cormorant Garamond / Barlow Semi Condensed / Barlow.
+   Shippori Mincho B1 / Cormorant Garamond / Barlow.
    ────────────────────────────────────────────────────────────────────── */
 
 .fc-page {
@@ -22,7 +22,7 @@
   --fc-edge-strong: rgba(237, 237, 237, 0.5);
   --fc-serif: 'Shippori Mincho B1', 'Times New Roman', serif;
   --fc-display-italic: 'Cormorant Garamond', 'Shippori Mincho B1', serif;
-  --fc-cond: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
+  --fc-cond: 'Shippori Mincho B1', 'Times New Roman', serif;
   --fc-sans: 'Barlow', Arial, sans-serif;
 
   background-color: var(--fc-obsidian);
@@ -73,7 +73,7 @@
   font-family: var(--fc-cond);
   font-weight: 500;
   font-size: 11px;
-  letter-spacing: 0.34em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--fc-flint);
 }
@@ -100,9 +100,9 @@
   margin: 0;
   font-family: var(--fc-cond);
   font-weight: 500;
-  font-size: 14px;
-  line-height: 1.1;
-  letter-spacing: 0.36em;
+  font-size: 12.5px;
+  line-height: 1.2;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--fc-sandstone);
 }
@@ -209,9 +209,9 @@
   align-items: center;
   gap: 10px;
   font-family: var(--fc-cond);
-  font-weight: 600;
-  font-size: 13px;
-  letter-spacing: 0.32em;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--fc-white);
   text-decoration: none;
@@ -310,9 +310,9 @@
   background: var(--fc-smoke);
   border-bottom: 1px solid var(--fc-edge-strong);
   font-family: var(--fc-cond);
-  font-weight: 600;
-  font-size: 12px;
-  letter-spacing: 0.32em;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--fc-sandstone);
 }

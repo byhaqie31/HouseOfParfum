@@ -118,7 +118,7 @@ export function useEditorialSeo(options: EditorialSeoOptions) {
       { rel: 'canonical', href: canonical },
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@300;400;500;600;700&family=Barlow:wght@200;300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Shippori+Mincho+B1:wght@400;500;600;700&display=swap',
+        href: 'https://fonts.googleapis.com/css2?family=Barlow:wght@200;300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Shippori+Mincho+B1:wght@400;500;600;700&display=swap',
       },
     ],
     script: [

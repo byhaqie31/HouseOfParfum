@@ -533,7 +533,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   background: #050506;
   padding: 0 18px;
   white-space: nowrap;
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Shippori Mincho B1', 'Times New Roman', serif;
   font-weight: 500;
   font-size: 11px;
   line-height: 1;
@@ -559,7 +559,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   background: transparent;
   border: none;
   border-right: 1px solid rgba(255, 255, 255, 0.12);
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Shippori Mincho B1', 'Times New Roman', serif;
   font-weight: 500;
   font-size: 11px;
   letter-spacing: 0.28em;
@@ -640,7 +640,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 }
 
 .exhibit-hud-key {
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Shippori Mincho B1', 'Times New Roman', serif;
   font-weight: 500;
   font-size: 10px;
   letter-spacing: 0.28em;
@@ -648,7 +648,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 }
 
 .exhibit-hud-val {
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Shippori Mincho B1', 'Times New Roman', serif;
   font-weight: 600;
   font-size: 11px;
   letter-spacing: 0.22em;
@@ -708,7 +708,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
 .exhibit-hint {
   margin: 12px 0 0;
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Shippori Mincho B1', 'Times New Roman', serif;
   font-weight: 400;
   font-size: 10.5px;
   letter-spacing: 0.34em;
@@ -802,7 +802,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   padding: 6px 12px;
   background: rgba(17, 17, 18, 0.94);
   border: 1px solid rgba(255, 255, 255, 0.22);
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Shippori Mincho B1', 'Times New Roman', serif;
   font-weight: 500;
   font-size: 10px;
   letter-spacing: 0.28em;
@@ -860,7 +860,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 }
 
 .exhibit-drawer-eyebrow {
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Shippori Mincho B1', 'Times New Roman', serif;
   font-weight: 500;
   font-size: 11px;
   letter-spacing: 0.34em;
@@ -911,7 +911,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   padding: 4px 10px;
   background: rgba(5, 5, 6, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Shippori Mincho B1', 'Times New Roman', serif;
   font-size: 10px;
   letter-spacing: 0.26em;
   color: #e2e2e2;
@@ -961,7 +961,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 }
 
 .exhibit-drawer-spec span {
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Shippori Mincho B1', 'Times New Roman', serif;
   letter-spacing: 0.26em;
   color: #6d6f72;
 }
@@ -987,7 +987,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   gap: 8px;
   background: transparent;
   border: none;
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Shippori Mincho B1', 'Times New Roman', serif;
   font-weight: 500;
   font-size: 11px;
   letter-spacing: 0.28em;
@@ -1003,7 +1003,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 }
 
 .exhibit-counter {
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Shippori Mincho B1', 'Times New Roman', serif;
   font-weight: 400;
   font-size: 12px;
   letter-spacing: 0.22em;
@@ -1030,7 +1030,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   background: transparent;
   border: none;
   padding: 4px 0;
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Shippori Mincho B1', 'Times New Roman', serif;
   font-weight: 500;
   font-size: 11px;
   letter-spacing: 0.26em;
@@ -1067,7 +1067,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   margin-left: 8px;
   padding: 6px 14px;
   border: 1px solid rgba(246, 226, 206, 0.45);
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Shippori Mincho B1', 'Times New Roman', serif;
   font-weight: 600;
   font-size: 10.5px;
   letter-spacing: 0.28em;

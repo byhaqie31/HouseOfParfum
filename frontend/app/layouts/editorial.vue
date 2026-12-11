@@ -234,15 +234,15 @@ onBeforeUnmount(() => {
 .fc-nav {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
 }
 
 .fc-nav-link {
   font-family: var(--fc-cond);
   font-weight: 500;
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.06;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.72);
   text-decoration: none;
@@ -260,9 +260,9 @@ onBeforeUnmount(() => {
   content: '';
   position: absolute;
   left: 0;
-  right: 0.28em;
+  right: 0.2em;
   bottom: 0;
-  height: 2px;
+  height: 1.5px;
   background: var(--fc-white);
 }
 
@@ -295,11 +295,11 @@ onBeforeUnmount(() => {
   padding: 12px 18px;
   border: 1px solid var(--fc-white);
   font-family: var(--fc-cond);
-  font-weight: 600;
-  font-size: 12.5px;
+  font-weight: 500;
+  font-size: 11.5px;
   line-height: 1;
-  letter-spacing: 0.26em;
-  padding-left: calc(18px + 0.13em);
+  letter-spacing: 0.2em;
+  padding-left: calc(18px + 0.1em);
   text-transform: uppercase;
   color: var(--fc-white);
   text-decoration: none;
@@ -431,10 +431,10 @@ onBeforeUnmount(() => {
 .fc-footer-col-title {
   margin: 0 0 20px;
   font-family: var(--fc-cond);
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 1.06;
-  letter-spacing: 0.26em;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.1;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--fc-white);
 }
@@ -519,9 +519,9 @@ onBeforeUnmount(() => {
   margin: 0;
   font-family: var(--fc-cond);
   font-weight: 400;
-  font-size: 11px;
+  font-size: 10.5px;
   line-height: 1.4;
-  letter-spacing: 0.34em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--fc-flint);
 }

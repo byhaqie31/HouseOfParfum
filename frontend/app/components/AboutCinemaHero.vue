@@ -376,12 +376,12 @@ onBeforeUnmount(() => {
 
 .cinema-headline {
   margin: 0;
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
-  font-weight: 500;
-  font-size: clamp(34px, 4.4vw, 52px);
-  line-height: 1.32;
-  letter-spacing: 0.26em;
-  padding-left: 0.26em;
+  font-family: 'Shippori Mincho B1', 'Times New Roman', serif;
+  font-weight: 400;
+  font-size: clamp(32px, 4.1vw, 50px);
+  line-height: 1.3;
+  letter-spacing: 0.22em;
+  padding-left: 0.22em;
   text-transform: uppercase;
   color: #ffffff;
   text-shadow: 0 10px 36px rgba(0, 0, 0, 0.45);
@@ -496,10 +496,10 @@ onBeforeUnmount(() => {
 }
 
 .cinema-reel-num {
-  font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
-  font-weight: 500;
+  font-family: 'Shippori Mincho B1', 'Times New Roman', serif;
+  font-weight: 400;
   font-size: 10px;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.2em;
   color: rgba(255, 255, 255, 0.42);
   transition: color 0.25s ease;
 }
