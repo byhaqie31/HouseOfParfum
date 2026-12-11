@@ -522,9 +522,15 @@ const memberSinceFull = computed(() => {
   })
 })
 
-const handleSignOut = () => {
+const handleSignOut = async () => {
+  try {
+    await api.post('/logout', {})
+  }
+  catch {
+    // Still clear local session if the token was already expired/revoked
+  }
   auth.logout()
-  router.push('/auth/login')
+  await router.push('/auth/login')
 }
 </script>
 

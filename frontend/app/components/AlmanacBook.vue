@@ -234,7 +234,7 @@
                   </span>
                 </span>
                 <span class="fm text-[8.5px] uppercase tracking-[0.14em] shrink-0" style="color: var(--color-ink-mute);">
-                  {{ lch.entries.length }}
+                  {{ lch.entryCount ?? lch.entries.length }}
                 </span>
               </li>
             </ol>
@@ -366,7 +366,7 @@ const lockedChapters = computed(() =>
   props.previewOnly ? chapters.value.slice(1) : [],
 )
 const lockedEntryCount = computed(() =>
-  lockedChapters.value.reduce((sum, ch) => sum + ch.entries.length, 0),
+  lockedChapters.value.reduce((sum, ch) => sum + (ch.entryCount ?? ch.entries.length), 0),
 )
 
 const { worldFor, isDark } = useScentWorld()

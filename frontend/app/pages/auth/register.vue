@@ -64,6 +64,7 @@
               v-model="form.name"
               type="text"
               required
+              maxlength="255"
               autocomplete="name"
               placeholder="Your name"
               class="auth-input"
@@ -77,6 +78,7 @@
               v-model="form.email"
               type="email"
               required
+              maxlength="255"
               autocomplete="email"
               placeholder="you@example.com"
               class="auth-input"
@@ -90,6 +92,7 @@
               v-model="form.password"
               type="password"
               required
+              minlength="8"
               autocomplete="new-password"
               placeholder="••••••••"
               class="auth-input"
@@ -103,6 +106,7 @@
               v-model="form.password_confirmation"
               type="password"
               required
+              minlength="8"
               autocomplete="new-password"
               placeholder="••••••••"
               class="auth-input"
@@ -138,7 +142,8 @@ const auth = useAuthStore()
 const router = useRouter()
 const route = useRoute()
 
-const initialEmail = typeof route.query.email === 'string' ? route.query.email : ''
+const rawQueryEmail = typeof route.query.email === 'string' ? route.query.email.trim().slice(0, 255) : ''
+const initialEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawQueryEmail) ? rawQueryEmail : ''
 const form = reactive({
   name: '',
   email: initialEmail,
@@ -150,6 +155,14 @@ const submitting = ref(false)
 
 const handleRegister = async () => {
   error.value = ''
+  if (form.password.length < 8) {
+    error.value = 'Password must be at least 8 characters.'
+    return
+  }
+  if (form.password !== form.password_confirmation) {
+    error.value = 'Passwords do not match.'
+    return
+  }
   submitting.value = true
   try {
     const data = await api.post('/register', form)

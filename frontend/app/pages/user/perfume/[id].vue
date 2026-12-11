@@ -77,9 +77,21 @@ const goBack = () => {
   else router.push('/user/perfume')
 }
 
+const safeSourceUrl = computed<string | null>(() => {
+  const raw = perfume.value?.source_url
+  if (typeof raw !== 'string' || !raw.trim()) return null
+  try {
+    const parsed = new URL(raw)
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : null
+  }
+  catch {
+    return null
+  }
+})
+
 onMounted(async () => {
   try {
-    perfume.value = await api.get(`/perfume/${route.params.id}`)
+    perfume.value = await api.get(`/perfume/${encodeURIComponent(String(route.params.id ?? ''))}`)
   } catch {
     // perfume stays null → "not on file" state
   } finally {
@@ -229,9 +241,9 @@ onMounted(async () => {
       </section>
 
       <!-- Fragrantica reference -->
-      <div v-if="perfume.source_url" class="mt-14 flex justify-center border-t pt-8 sm:justify-end" style="border-color: var(--color-rule);">
+      <div v-if="safeSourceUrl" class="mt-14 flex justify-center border-t pt-8 sm:justify-end" style="border-color: var(--color-rule);">
         <a
-          :href="perfume.source_url"
+          :href="safeSourceUrl"
           target="_blank"
           rel="noopener noreferrer"
           class="fb italic"

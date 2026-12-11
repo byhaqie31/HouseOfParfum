@@ -28,6 +28,39 @@ export default defineNuxtConfig({
     public: {
       // Browser-side base — populated from NUXT_PUBLIC_API_BASE (e.g. http://127.0.0.1:8000/api).
       apiBase: '',
+      // Optional canonical production origin (NUXT_PUBLIC_SITE_URL, e.g. https://houseofparfum.com)
+      // to prevent Host header poisoning in canonical links, JSON-LD, and sitemap.xml.
+      siteUrl: '',
+    },
+  },
+
+  routeRules: {
+    '/**': {
+      headers: {
+        'X-Frame-Options': 'DENY',
+        'X-Content-Type-Options': 'nosniff',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+        'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+        'Cross-Origin-Opener-Policy': 'same-origin',
+      },
+    },
+    '/user/**': {
+      headers: {
+        'X-Robots-Tag': 'noindex, nofollow',
+        'Cache-Control': 'no-store',
+      },
+    },
+    '/admin/**': {
+      headers: {
+        'X-Robots-Tag': 'noindex, nofollow',
+        'Cache-Control': 'no-store',
+      },
+    },
+    '/auth/**': {
+      headers: {
+        'X-Robots-Tag': 'noindex, nofollow',
+        'Cache-Control': 'no-store',
+      },
     },
   },
 })

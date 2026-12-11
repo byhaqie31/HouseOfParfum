@@ -204,7 +204,7 @@
               <span class="fc-locked-num">CHAPTER {{ ch.number }}</span>
               <span class="fc-locked-badge">
                 <Icon name="lucide:lock" size="11" />
-                <span>{{ ch.entries.length }} ENTRIES</span>
+                <span>{{ ch.entryCount ?? ch.entries.length }} ENTRIES</span>
               </span>
             </div>
             <h3 class="fc-locked-title">{{ ch.title }}</h3>
@@ -233,33 +233,67 @@ definePageMeta({ layout: 'editorial' })
 const auth = useAuthStore()
 const api = useApi()
 
+function toPreviewChapters(list: FaqChapter[]): FaqChapter[] {
+  return list.map((ch, idx) => ({
+    ...ch,
+    entryCount: ch.entryCount ?? ch.entries.length,
+    entries: idx === 0 ? ch.entries : [],
+  }))
+}
+
+function mapApiChapters(raw: any[], includeLockedEntries: boolean): FaqChapter[] {
+  return raw.map((ch: any, idx: number) => {
+    const rawEntries = Array.isArray(ch.entries) ? ch.entries : []
+    const entryCount = typeof ch.entries_count === 'number' ? ch.entries_count : rawEntries.length
+    const entries = (idx === 0 || includeLockedEntries)
+      ? rawEntries.map((e: any) => ({
+          q: e.q ?? e.question ?? '',
+          a: e.a ?? e.answer ?? '',
+        }))
+      : []
+    return {
+      id: ch.slug ?? String(ch.id),
+      number: ch.number,
+      title: ch.title,
+      intro: ch.intro,
+      entries,
+      entryCount,
+    }
+  })
+}
+
 const { data: chapters } = await useAsyncData<FaqChapter[]>(
   'public-almanac',
   async () => {
     try {
       const res = await api.get('/almanac')
       const raw = Array.isArray(res) ? res : (res?.data ?? [])
-      const mapped: FaqChapter[] = raw.map((ch: any) => ({
-        id: ch.slug ?? String(ch.id),
-        number: ch.number,
-        title: ch.title,
-        intro: ch.intro,
-        entries: (ch.entries ?? []).map((e: any) => ({
-          q: e.q ?? e.question ?? '',
-          a: e.a ?? e.answer ?? '',
-        })),
-      }))
-      return mapped.length ? mapped : PERFUME_FAQ
+      const mapped = mapApiChapters(raw, false)
+      return mapped.length ? mapped : toPreviewChapters(PERFUME_FAQ)
     }
     catch {
-      return PERFUME_FAQ
+      return toPreviewChapters(PERFUME_FAQ)
     }
   },
-  { default: () => PERFUME_FAQ },
+  { default: () => toPreviewChapters(PERFUME_FAQ) },
 )
 
+onMounted(async () => {
+  auth.init()
+  if (!auth.isLoggedIn) return
+  try {
+    const res = await api.get('/almanac')
+    const raw = Array.isArray(res) ? res : (res?.data ?? [])
+    const mapped = mapApiChapters(raw, true)
+    if (mapped.length) chapters.value = mapped
+  }
+  catch {
+    chapters.value = PERFUME_FAQ
+  }
+})
+
 const totalEntries = computed(() =>
-  chapters.value.reduce((sum, ch) => sum + ch.entries.length, 0),
+  chapters.value.reduce((sum, ch) => sum + (ch.entryCount ?? ch.entries.length), 0),
 )
 
 function isChapterUnlocked(idx: number) {
@@ -275,7 +309,7 @@ const lockedChapters = computed(() =>
 )
 
 const lockedEntryCount = computed(() =>
-  lockedChapters.value.reduce((sum, ch) => sum + ch.entries.length, 0),
+  lockedChapters.value.reduce((sum, ch) => sum + (ch.entryCount ?? ch.entries.length), 0),
 )
 
 // Emit FAQPage schema strictly for the publicly visible Chapter 01 entries
@@ -320,8 +354,7 @@ const matchingLockedChapters = computed(() => {
   return lockedChapters.value.filter(
     (ch) =>
       ch.title.toLowerCase().includes(q)
-      || ch.intro.toLowerCase().includes(q)
-      || ch.entries.some((e) => e.q.toLowerCase().includes(q)),
+      || ch.intro.toLowerCase().includes(q),
   )
 })
 

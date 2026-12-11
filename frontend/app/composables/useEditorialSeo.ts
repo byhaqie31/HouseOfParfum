@@ -24,9 +24,43 @@ export interface EditorialSeoOptions {
  * and JSON-LD structured data (Organization, BreadcrumbList, FAQPage,
  * and page-specific schemas) for SEO, GEO, and AEO readiness.
  */
+const SAFE_HOST_RE = /^[a-zA-Z0-9.-]+(:\d{1,5})?$/
+
+function resolveSafeOrigin(configuredSiteUrl: string, requestUrl: URL): string {
+  const configured = configuredSiteUrl.trim().replace(/\/+$/, '')
+  if (configured) {
+    try {
+      const parsed = new URL(configured)
+      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+        return parsed.origin
+      }
+    }
+    catch {
+      // Fall through to validated request origin
+    }
+  }
+  const protocol = requestUrl.protocol === 'https:' ? 'https:' : 'http:'
+  const host = SAFE_HOST_RE.test(requestUrl.host) ? requestUrl.host : 'localhost'
+  return `${protocol}//${host}`
+}
+
+/**
+ * Serializes JSON-LD safely for <script type="application/ld+json"> innerHTML,
+ * escaping characters that could prematurely close a <script> tag or break JS parsing.
+ */
+function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029')
+}
+
 export function useEditorialSeo(options: EditorialSeoOptions) {
+  const config = useRuntimeConfig()
   const url = useRequestURL()
-  const origin = `${url.protocol}//${url.host}`
+  const origin = resolveSafeOrigin(String(config.public.siteUrl ?? ''), url)
   const canonical = `${origin}${options.path}`
   const imageUrl = options.image?.startsWith('http')
     ? options.image
@@ -125,7 +159,7 @@ export function useEditorialSeo(options: EditorialSeoOptions) {
       {
         key: `jsonld-${options.path}`,
         type: 'application/ld+json',
-        innerHTML: JSON.stringify({
+        innerHTML: serializeJsonLd({
           '@context': 'https://schema.org',
           '@graph': jsonLdGraph,
         }),

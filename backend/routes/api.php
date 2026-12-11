@@ -15,11 +15,25 @@ use Illuminate\Support\Facades\Route;
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
-Route::get('/almanac', fn () => response()->json(
-    \App\Models\AlmanacChapter::orderBy('sort_order')
+Route::get('/almanac', function () {
+    $authenticated = auth('sanctum')->check();
+
+    $chapters = \App\Models\AlmanacChapter::orderBy('sort_order')
+        ->withCount('entries')
         ->with(['entries' => fn ($q) => $q->orderBy('sort_order')])
-        ->get()
-));
+        ->get();
+
+    if (!$authenticated) {
+        // Guests receive Chapter 01 in full plus metadata/counts for Chapters 02–12.
+        $chapters->each(function ($chapter, int $index) {
+            if ($index > 0) {
+                $chapter->setRelation('entries', collect());
+            }
+        });
+    }
+
+    return response()->json($chapters);
+});
 
 // Storefront filter facets (brand list + note vocabulary) — declared before
 // the resource so "perfume-facets" can't be mistaken for a {perfume} id.
